@@ -378,6 +378,22 @@ T('porcL', 120, 120, 512, 512, (g, w, h) => { const r = rng(103); g.fillStyle = 
   for (let j = 0; j < 2; j++){ const y = j * h / 2; g.fillStyle = '#c3c6c7'; g.fillRect(1.5, y + 1.5, w - 3, h / 2 - 3);
     g.fillStyle = r() < .5 ? `rgba(0,0,0,${.02 + r() * .02})` : `rgba(255,255,255,${.03 + r() * .03})`; g.fillRect(1.5, y + 1.5, w - 3, h / 2 - 3); } });   // terrace: light grey 60 × 60 porcelain on pedestals (user's choice, 30.10.2026)
 
+// 20.12.2026 (sandbox v73 port): black marble with dense pale stripes (Silver Wave type, the fireplace's plinth), brown lime plaster (the
+// main bedroom's north wall), jute (its rug) and grey-brown felt (the cocoon pendants), drawn like the sandbox's textures
+const spots = (g, n, base, tons, k, r0, r1, seed) => { const r = rng(seed); g.fillStyle = base; g.fillRect(0, 0, n, n);   // mottling, wrapped at the tile's edges
+  for (let i = 0; i < k; i++){ const a = r() * n, b = r() * n, q = r0 + r() * (r1 - r0), e = .4 + .6 * r(), t = r() * 3; g.fillStyle = tons[i % tons.length]; g.globalAlpha = .08 + .2 * r();
+    for (const ox of [-n, 0, n]) for (const oy of [-n, 0, n]){ g.beginPath(); g.ellipse(a + ox, b + oy, q, q * e, t, 0, 7); g.fill(); } }
+  g.globalAlpha = 1; };
+T('marbleBlack', 160, 160, 1024, 1024, (g, w, h) => { spots(g, w, '#2c2c2e', ['#252527', '#343437', '#1e1e20'], 1600, 1, 8, 211); const r = rng(213); g.lineCap = 'round';
+  for (let i = 0; i < 120; i++){ const pts = [[r() * w, r() * h]]; for (let j = 0; j < 8; j++){ const [a, b] = pts[j]; pts.push([a + (.4 + r()) * w * .14, b + (r() - .5) * h * .16 * .28]); }
+    g.strokeStyle = '#d6d3cd'; g.globalAlpha = .12 + .3 * r(); g.lineWidth = .5 + 2.4 * r();
+    for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]){ g.beginPath(); pts.forEach(([a, b], j) => j ? g.lineTo(a + ox, b + oy) : g.moveTo(a + ox, b + oy)); g.stroke(); } }
+  g.globalAlpha = 1; });
+T('limeBrown', 300, 280, 512, 512, (g, w) => spots(g, w, '#a08a77', ['#84705f', '#b8a38e', '#6f5d4e', '#c9b6a1', '#93806e'], 2600, 1, 15, 223));
+T('felt', 30, 30, 256, 256, (g, w) => spots(g, w, '#857a70', ['#665d55', '#9c9085', '#574f48', '#aea296'], 900, 1, 7, 227));
+T('jute', 10.5, 13, 64, 64, (g, w, h) => { g.fillStyle = '#8f6b40'; g.fillRect(0, 0, w, h); const q = w / 4;
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++){ g.fillStyle = (i + j) % 2 ? '#b8905c' : '#a67e4c'; g.fillRect(i * q + 1, j * q + 1, q - 2, q - 2); } });
+
 // The view from the house: a panorama cylinder. u = 0 looks south over the lake, u = .25 east, .5 north, .75 west.
 const PANO_R = 9000, PANO_H = 9000;
 const panoTex = canvasTex(4096, 1024, (g, w, h) => {
@@ -500,6 +516,33 @@ mat('sauna', {tex: 'laminate', rough: .8});
 mat('black', {color: '#1f2022', rough: .35, metal: .3});
 mat('water', {color: '#6fa3b8', rough: .04, opacity: .55});
 mat('lamp', {color: '#fbf6ec', rough: .6, emissive: '#fff3dc', ei: .8});
+// 20.12.2026 (sandbox v73 port): the fireplace (option B), the bedroom's lime plaster and taupe ceiling, decor, lamps, LED strips. Named for
+// what they are: the Blender renderer maps materials by name (blender/render_interior.py: glass*, mirror*, steel*, lamp*, textured plaster*)
+mat('marble_black', {tex: 'marbleBlack', rough: .22});
+mat('plaster_lime_brown', {tex: 'limeBrown', rough: .95});
+mat('plaster_taupe', {color: '#b3a596', rough: .95});
+mat('shadow_gap', {color: '#151413', rough: 1});
+mat('glass_fire', {color: '#d4dde0', rough: .03, opacity: .12, side: THREE.DoubleSide});
+mat('flame', {color: '#ff9638', rough: 1, emissive: '#ff8a2a', ei: 2});
+mat('flame_core', {color: '#ffe29a', rough: 1, emissive: '#ffd27a', ei: 2.4});
+mat('stone_bed', {color: '#3a3d40', rough: .9});
+mat('slate', {color: '#5f5c59', rough: .8});
+mat('shell_white', {color: '#f2f0eb', rough: .45, side: THREE.DoubleSide});
+mat('rug_jute', {tex: 'jute', rough: 1});
+mat('rug_ecru', {color: '#d9cfbd', rough: 1}); mat('rug_entrance', {color: '#55585a', rough: 1}); mat('rug_blue', {color: '#7f97a8', rough: 1}); mat('rug_ochre', {color: '#c9a25e', rough: 1});
+mat('linen_curtain', {color: '#dcc3a8', rough: 1});
+mat('lampshade_linen', {color: '#f3ead8', rough: .9, emissive: '#fff1d6', ei: .15});
+mat('felt_cocoon', {tex: 'felt', rough: 1, cu: 1 / 3, cv: 1 / 3, side: THREE.DoubleSide});   // on a lathe (uv 0–1): 3 × 3 tiles
+mat('terracotta', {color: '#b5694a', rough: .85});
+mat('plant_leaf', {color: '#5f7f55', rough: .7});
+mat('wood_stem', {color: '#8a6a48', rough: .8});
+mat('walnut', {color: '#6e5140', rough: .55});
+mat('led', {color: '#fff4e0', rough: .5, emissive: '#ffd9a0', ei: .5});
+mat('pouf_ecru', {color: '#d9cfbd', rough: 1}); mat('pouf_sage', {color: '#a7b39c', rough: 1}); mat('pouf_terracotta', {color: '#b5694a', rough: 1});
+mat('pouf_oatmeal', {color: '#dcd5c9', rough: 1}); mat('pouf_ochre', {color: '#c9a25e', rough: 1}); mat('pouf_blue', {color: '#7f97a8', rough: 1});
+mat('bike_sage', {color: '#a7b39c', rough: .4, metal: .3}); mat('bike_terracotta', {color: '#b5694a', rough: .4, metal: .3});
+mat('rubber', {color: '#1c1f22', rough: .9});
+mat('ski_terracotta', {color: '#b5694a', rough: .35}); mat('ski_blue', {color: '#7f97a8', rough: .35}); mat('ski_ochre', {color: '#c9a25e', rough: .35});
 MAT.pano = new THREE.MeshBasicMaterial({map: panoTex, side: THREE.BackSide, toneMapped: false}); MAT.pano.name = 'pano';
 
 // ---- scene bins: geometry is merged per group and material to keep draw calls low
@@ -509,7 +552,9 @@ let CUR = 'ex';
 const groups = {}; VARS.forEach(v => SHELL.forEach(k => { groups[v + k] = new THREE.Group(); scene.add(groups[v + k]); }));
 ['stair', 'site', 'terrace'].forEach(k => { groups[k] = new THREE.Group(); scene.add(groups[k]); });
 const bins = new Map();
+let XF = null;   // 20.12.2026 (sandbox v73 port): the turn of a decor piece (the sandbox's rot), applied to every geometry put() takes while set
 function put(grp, m, geo, cast = true, pick = null){
+  if (XF) geo.applyMatrix4(XF);
   const v = SHELL.includes(grp) ? CUR : null; if (v) grp = v + grp;
   const key = grp + '|' + m.name + '|' + cast + '|' + (pick || '');
   if (!bins.has(key)) bins.set(key, {grp, m, cast, pick, v, geos: []});
@@ -596,6 +641,7 @@ G.pu.win = G.pu.win.map(w => isPivot(w) ? w.slice(0, 7).concat(['pivot']) : near
 if (!(G.pl.doors || []).length) G.pl.doors = [[[1876.4, 929.3], [-0.2276, 0.9738], [0.9738, 0.2276], 90], [[704.7, 640.5], [1, 0], [0, -1], 78], [[1141.1, 575.5], [-1, 0], [0, 1], 68]];
 // pocket doors, [pocket end, other end] (20.12.2026, sandbox port: the guest W-C's 73 cm door slides into its south wall, interior.py VEST_DOORS)
 const SLIDE = {pr: {up: [[[1099.5, 487.5], [1172.5, 486]]]}};
+const ENDUITE = {pr: {up: [[800, 788]]}};   // 20.12.2026 (sandbox v73, R-P4 « enduite »): flush doors with a plastered leaf, by the plan door's hinge
 // per state: plans, floor finishes by room (on top of the storey's base floor), rooms without a radiator under the window
 const VD = {
   ex: {up: G.up, low: G.low, base: {up: 'klinker', low: 'terrazzo'}, ceil: 'cedar',
@@ -737,6 +783,15 @@ function door(lvl, grp, a, b, fl, ceil, flush){
   // a door the plan draws ([hinge, along, opening direction, width]) is hinged and swung as drawn; otherwise into the room, not the corridor
   const pd = ((lvl === 'up' ? G.up : G.low).doors || []).find(d => [a, b].some(p => Math.hypot(d[0][0] - p[0], d[0][1] - p[1]) < 6));
   if (pd && Math.hypot(pd[0][0] - b[0], pd[0][1] - b[1]) < 6) [a, b] = [b, a];
+  if (pd && ((ENDUITE[CUR] || {})[lvl] || []).some(h => Math.hypot(h[0] - pd[0][0], h[1] - pd[0][1]) < 6)){
+    // a flush door with a concealed frame (20.12.2026, sandbox v73 R-P4): no frame, the lintel as usual, the leaf drawn closed and flush
+    // with the face it opens to, where that face's finish runs over it with its shadow gaps (fixturesPr: the bedroom's lime plaster); the
+    // other side painted, 4 cm set back. No collision segment, so the walk still goes through
+    const w = Math.hypot(b[0] - a[0], b[1] - a[1]), f = frame(a[0], a[1], b[0], b[1]), sd = Math.sign(f.n[0] * pd[2][0] + f.n[1] * pd[2][1]) || 1;
+    wall(grp, a[0], a[1], b[0], b[1], 10, fl + 205, (x, z) => Math.max(fl + 206, ceil(x, z)), MAT.plaster);
+    block(grp, MAT.plaster, fpoly(f, .3, w - .3, sd, sd * 5), fl + .5, fl + 204.5);
+    return;
+  }
   const w = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / w, (b[1] - a[1]) / w];
   // a flush door (05.11.2026, the W-C's between the entrance cupboards): no frame, a 2.20 m leaf of the cupboards' front, and over it a
   // panel of the same front up to the ceiling, flush with the cupboards (on the side the door opens to), instead of a plaster lintel
@@ -997,12 +1052,6 @@ function fixturesPr(){
     [[x0 + 4, z0 + 4], [x0 + X - 4, z0 + 4], [x0 + 4, z0 + Z - 4], [x0 + X - 4, z0 + Z - 4]].forEach(([x, z]) => rod(grp, MAT.black, [x, fl, z], [x, fl + 44, z], 1.2));
     block(grp, MAT.oak, {n: rect(x0, z0, x0 + X, z0 + 3), s: rect(x0, z0 + Z - 3, x0 + X, z0 + Z), w: rect(x0, z0, x0 + 3, z0 + Z), e: rect(x0 + X - 3, z0, x0 + X, z0 + Z)}[back], fl + 47, fl + 88);
   };
-  const highChair = (grp, fl, x0, z0, x1, z1) => {   // high chair, back on the south side: oak seat at 65 cm, footrest at 25 cm (20.12.2026, sandbox v60)
-    block(grp, MAT.oak, rect(x0 + 1, z0 + 1, x1 - 1, z1 - 2), fl + 62, fl + 65);
-    [[x0 + 4, z0 + 4], [x1 - 4, z0 + 4], [x0 + 4, z1 - 4], [x1 - 4, z1 - 4]].forEach(([x, z]) => rod(grp, MAT.oak, [x, fl, z], [x, fl + 62, z], 1.3));
-    block(grp, MAT.oak, rect(x0 + 4, z0 + 3, x1 - 4, z0 + 5), fl + 25, fl + 27);
-    [x0 + 4, x1 - 4].forEach(x => rod(grp, MAT.oak, [x, fl + 65, z1 - 4], [x, fl + 95, z1 - 3], 1.2)); block(grp, MAT.oak, rect(x0 + 3, z1 - 4, x1 - 3, z1 - 1), fl + 78, fl + 95);
-  };
   const armchairF = (grp, lvl, fl, f, W = 78, D = 75) => {   // armchair in a frame along its back (s 0–W), its front at d = D: any angle (20.12.2026)
     fb(grp, MAT.black, f, 6, W - 6, 6, D - 6, fl, fl + 6); fb(grp, MAT.fabricDk, f, 0, W, 0, D, fl + 6, fl + 40);
     fb(grp, MAT.fabricDk, f, 0, W, 0, 14, fl + 40, fl + 75); [[0, 10], [W - 10, W]].forEach(([a, b]) => fb(grp, MAT.fabricDk, f, a, b, 14, D, fl + 40, fl + 55));
@@ -1060,7 +1109,9 @@ function fixturesPr(){
   // 20.12.2026: the north one only over the 49 cm corner worktop, beside the ovens' column
   block(U, MAT.greige, [[1852.6, 610], [1893.6, 780.5], [1857.6, 780.5], [1818.6, 618.2]], 150, 225); block(U, MAT.greige, [[1751.3, 391.7], [1800.4, 391.7], [1808.8, 426.7], [1751.3, 426.7]], 150, 225);
   // the back worktop turns the south-east corner and runs along the terrace wall in front of the walled-up door (11.11.2026)
-  const BW = [[1751.3, 391.7], [1801, 391.7], [1893.3, 778.6], [1760, 778.6], [1760, 718.6], [1826.1, 718.6], [1751.3, 455.8]];   // 20.12.2026: from the fridge column (x 17.26 before)
+  // 20.12.2026 (sandbox v73 port): the south return 40 cm deep, its front at z 7.386 on this page's walls (7.405 in the sandbox), on the
+  // run's front line; was [1760, 718.6], [1826.1, 718.6]
+  const BW = [[1751.3, 391.7], [1801, 391.7], [1893.3, 778.6], [1760, 778.6], [1760, 738.6], [1831.8, 738.6], [1751.3, 455.8]];   // 20.12.2026: from the fridge column (x 17.26 before)
   block(U, MAT.dark, BW, 0, 9); block(U, MAT.greige, BW, 9, 86); block(U, MAT.quartz, BW, 86, 90); solid('up', BW);
   const ue = [95 / 420.9, 409 / 420.9], ne = [409 / 420.9, -95 / 420.9], sp = (s, d) => [1812 + ue[0] * s + ne[0] * d, 517 + ue[1] * s + ne[1] * d];
   block(U, MAT.steel, [sp(-35, -22.5), sp(35, -22.5), sp(35, 22.5), sp(-35, 22.5)], 90, 90.3, {cast: false});
@@ -1086,14 +1137,14 @@ function fixturesPr(){
   block(U, MAT.blackGlass, ISL_HOB, 90, 90.1, {cast: false});
   { const f = frame(1642.4, 632.6, 1647.9, 654.2); fb(U, MAT.black, f, 0, f.L, -2, 2, 90, 90.15, {cast: false}); }   // downdraft slot
   // two high chairs with a backrest under the stools' part of the slab (sandbox v60: seat 65 cm; round stools at 75 cm before)
-  [[1489, 1530.8], [1544.2, 1586]].forEach(([x0, x1]) => highChair(U, 0, x0, 725.2, x1, 763.9));
+  // 20.12.2026 (sandbox v73 port): the two high chairs are About A Chair bar stools (decorPr, R-M36–R-M37)
   [[1614.1, 601.6], [1535.5, 672.1]].forEach(([x, z]) => pend(x, z, 180, 11));   // a pendant over each leg
   // 11.11.2026: no tall corner cupboard and no terrace door any more (the door is condemned, the worktop runs in front of it)
   // -- dining table 2.40 × 1.00 m running north-south along the east glazing, under the roof window (user, 02.11.2026), eight chairs;
   // living: see below (20.12.2026)
-  table(U, 'up', 0, 1390, 880, 1490, 1120, 76);
-  [910, 970, 1030, 1090].forEach(cz => { chair(U, 0, 1335, cz - 22, 'w'); chair(U, 0, 1500, cz - 22, 'e'); });
-  pend(1425.9, 987.6, 160, 20);
+  // 20.12.2026 (sandbox v73 port): the table where the plan and the sandbox have it (R-M9, Hay CPH30 type, h 75; was 1390–1490 × 880–1120,
+  // h 76), its eight chairs About A Chair (decorPr, R-M28–R-M35), the 1.60 m linear pendant over it instead of the round one
+  table(U, 'up', 0, 1373.4, 871.4, 1481.9, 1105.2, 75);
   // 20.12.2026 (sandbox port): the user's corner sofa « Gina » (La Redoute, 309 × 215 × 88 cm, taupe chenille, no arms, seat at 43 cm):
   // long side north–south with its back to the east, facing the TV on the bedroom wall, the chaise along the north side facing the lake
   // (interior.py UP); the coffee table west of it; the lounge chair turned 45° in the south-west corner; a 65" TV over a hung oak unit.
@@ -1107,12 +1158,10 @@ function fixturesPr(){
   armchairF(U, 'up', 0, frame(889.1, 1229.1, 833.9, 1173.9, [888, 1175]));
   block(U, MAT.oak, rect(824, 882, 862, 1042), 20, 45); solid('up', rect(824, 882, 862, 1042));   // hung TV unit 1.60 m (sandbox v65: centred on the free wall)
   block(U, MAT.black, rect(824, 935, 829, 990), 85, 128); block(U, MAT.black, rect(829, 889.5, 832, 1034.5), 65, 148);   // bracket, 65" TV
-  // 20.12.2026 (user: « garder la cheminée, mais minimaliste », bays as large as possible): the pier is a smooth 50 × 45 cm column up to
-  // the ceiling, the closed firebox (40 × 40 cm, 40–80 cm above the floor, set 4 cm back, black inside) built in; no block in front
-  block(U, MAT.plaster, rect(1176.3, 1192, 1226.3, 1237), 0, 40); block(U, MAT.plaster, rect(1176.3, 1192, 1226.3, 1237), 80, toCeil);
-  block(U, MAT.plaster, rect(1176.3, 1192, 1181.3, 1237), 40, 80); block(U, MAT.plaster, rect(1221.3, 1192, 1226.3, 1237), 40, 80);
-  block(U, MAT.black, rect(1181.3, 1196, 1221.3, 1237), 40, 80); block(U, MAT.blackGlass || MAT.black, rect(1181.3, 1195.5, 1221.3, 1196), 41, 79, {cast: false});
-  solid('up', rect(1176.3, 1192, 1226.3, 1237));
+  // 20.12.2026 (user: « garder la cheminée, mais minimaliste », bays as large as possible): the pier was a smooth 50 × 45 cm column up to
+  // the ceiling with a closed firebox built in. 20.12.2026 late (sandbox v73, option B): a 70 cm block in front of the pier, the bays
+  // unchanged: black marble plinth 90 × 65 × 35 cm, firebox glazed on three sides 70 × 45 cm (0.35–0.90 m), plastered hood up to the
+  // sloping ceiling (decorPr, R-M85 / R-M42 / R-M40; fuel to be chosen)
   // -- open stair: glass guard 1.00 m in an L over the lower flight's drop
   (G.up.guard || []).forEach(([x1, z1, x2, z2]) => glassGuard(U, 'up', 0, [x1, z1], [x2, z2], 100, 1.2));
   // -- west wing (02.11.2026, user: « garde le couloir et les 3 portes »): today's corridor and its three doors stay (the doors come from
@@ -1127,7 +1176,14 @@ function fixturesPr(){
     // dark wood frame, to be measured), round bedside tables Ø 36 cm (h 46), a solid wood bench 140 × 45 cm at its foot (interior.py UP)
     bed(U, 'up', 0, 462, 797, 662, 997, {head: false, frame: MAT.woodDark});
     [[439, 818], [685, 818]].forEach(([x, z]) => { prim(U, MAT.dark, new THREE.CylinderGeometry(9, 9, 2, 24), x, 1, z); prim(U, MAT.dark, new THREE.CylinderGeometry(5.4, 5.4, 41.5, 18), x, 22.75, z);
-      prim(U, MAT.dark, new THREE.CylinderGeometry(18, 18, 2.5, 36), x, 44.75, z); solid('up', rect(x - 18, z - 18, x + 18, z + 18)); prim(U, MAT.lamp, new THREE.SphereGeometry(9, 16, 12), x, 57, z, null, false); });
+      prim(U, MAT.dark, new THREE.CylinderGeometry(18, 18, 2.5, 36), x, 44.75, z); solid('up', rect(x - 18, z - 18, x + 18, z + 18)); });   // 20.12.2026 (sandbox v73): no lamp on them, the cocoon pendants hang over them (decorPr)
+    // 20.12.2026 (sandbox v73 port, R-M14): brown lime plaster, here 3 cm, on the whole north wall (x 3.47–8.18), the flush door included
+    // (door(), ENDUITE): its shadow gaps on the plaster; the LED at the wall's foot and the cocoons' light on it (decorPr). The ceiling in
+    // a taupe plaster (sandbox R-L7)
+    block(U, MAT.plaster_lime_brown, rect(347, 793, 818, 796), 0, (x, z) => toCeil(x, z) - .3);
+    [[706.7, 707.3], [799.7, 800.3]].forEach(([a, b]) => block(U, MAT.shadow_gap, rect(a, 796, b, 796.3), 0, 205, {cast: false}));
+    block(U, MAT.shadow_gap, rect(707, 796, 800, 796.3), 204.4, 205, {cast: false});
+    { const rm = ROOMS.up.find(q => q.k === 'u_ch2'); if (rm) block('upCeil', MAT.plaster_taupe, rm.poly, (x, z) => toCeil(x, z) - .6, (x, z) => toCeil(x, z) - .3, {top: false, sides: false}); }
     block(U, MAT.woodDark, rect(492, 1005, 632, 1050), 41, 45); [495, 626].forEach(x => block(U, MAT.woodDark, rect(x, 1007, x + 3, 1048), 0, 41)); solid('up', rect(492, 1005, 632, 1050));
     const S0 = 900, S1 = 1180;   // open shelves: 4 uprights, a plinth board and five shelves to 2.10 m
     for (let i = 0; i <= 3; i++){ const z = S0 + (S1 - S0 - 3) * i / 3; block(U, MAT.oak, rect(780, z, 820, z + 3), 0, 210); }
@@ -1165,13 +1221,21 @@ function fixturesPr(){
   block(U, MAT.porc, rect(643, 393.7, 812.5, 493), 0, .3, {cast: false}); block(U, MAT.steel, rect(682.5, 481, 800.5, 486), .3, .5, {cast: false});
   glassGuard(U, 'up', 0, [719.5, 493], [812.5, 493], 200);
   block(U, MAT.porcW, rect(608, 393, 643, 540), 0, 45); solid('up', rect(608, 393, 643, 540));
-  [rect(812.5, 393, 829.5, 496), rect(812, 496, 829.5, 573)].forEach(q => { block(U, MAT.porcW, q, 0, 220); solid('up', q); });
+  // 20.12.2026 (sandbox v73 port): a niche 10 cm deep in each box-out, tiled, a LED strip under its top: over the valve 60 × 30 cm
+  // (1.25–1.55 m, R-M70, LED R-Z24 IP67), over the WC's flush plate 30 × 80 cm (1.25–2.05 m, R-M76) with two shelves at 1.515 and
+  // 1.775 m (LED R-Z22). Was each box-out in one block
+  const niched = (x0, z0, x1, z1, za, zb, ya, yb, sh = []) => { const d = 10;
+    [rect(x0, z0, x1, za), rect(x0, zb, x1, z1)].forEach(q => block(U, MAT.porcW, q, 0, 220));
+    block(U, MAT.porcW, rect(x0, za, x1, zb), 0, ya); block(U, MAT.porcW, rect(x0, za, x1, zb), yb, 220); block(U, MAT.porcW, rect(x0 + d, za, x1, zb), ya, yb);
+    sh.forEach(y => block(U, MAT.porcW, rect(x0, za, x0 + d, zb), y, y + 1.5));
+    block(U, MAT.led, rect(x0 + 1, za + 1, x0 + 2.5, zb - 1), yb - 1.8, yb, {cast: false}); solid('up', rect(x0, z0, x1, z1)); };
+  niched(812.5, 393, 829.5, 496, 413, 473, 125, 155); niched(812, 496, 829.5, 573, 518, 548, 125, 205, [151.5, 177.5]);
   block(U, MAT.black, rect(811.3, 434, 812.5, 452), 102, 120); [438.5, 447.5].forEach(z => rod(U, MAT.black, [811.5, 111, z], [807.5, 111, z], 2.2));   // valve plate, two knobs
   rain(U, 774.5, 443, 204, [812.5, 443]);
   [499, 534].forEach(z => rod(U, MAT.black, [614, 95, z], [614, 175, z], 1.5)); for (let y = 100; y < 173; y += 9) rod(U, MAT.black, [614, y, 499], [614, y, 534], 1);   // towel warmer
   block(U, MAT.oakFront, rect(608.9, 542, 654, 658), 35, 81); block(U, MAT.quartz, rect(608, 540, 656, 660), 81, 85); solid('up', rect(608, 540, 656, 660));
   [570, 630].forEach(z => { oval(U, MAT.porcelain, 634, 91, z, 13, 20, 12); rod(U, MAT.black, [607.8, 108, z], [619.5, 108, z], 1); });
-  fb(U, MAT.mirror, W, 152, 262, .6, 1.6, 110, 195, {cast: false}); fb(U, MAT.tube, W, 156, 258, 1.6, 2.4, 197, 201, {cast: false});   // the mirror, moved with the vanity
+  // the mirror over the vanity, backlit top and bottom (20.12.2026, sandbox v73: decorPr R-M44, LEDs R-Z10 / R-Z11; was a mirror with a tube over it)
   block(U, MAT.porcelain, rect(761, 515, 812, 551), 30, 42); block(U, MAT.black, rect(811.4, 521, 812, 545), 98, 114, {cast: false}); solid('up', rect(759, 513, 812, 553));
   cupboard(U, 'up', 0, rect(799.5, 576, 829.5, 664), 200); block(U, MAT.carcass, rect(798.7, 619.6, 799.5, 620.4), 2, 198, {cast: false});
   pend(718.8, 564.3, 205, 12);
@@ -1181,7 +1245,7 @@ function fixturesPr(){
   tilePanel(U, MAT.porcW, Nw, 0, 186, 0, 117); tilePanel(U, MAT.porcW, Ww, 0, 85, 0, 120); tilePanel(U, MAT.porcW, Ew, 0, 85, 0, 120);
   block(U, MAT.porcelain, rect(1027, 406.6, 1086.5, 439.6), 30, 42); block(U, MAT.white, rect(1026.2, 415.8, 1027, 430.5), 95, 110, {cast: false}); solid('up', rect(1019, 404.8, 1090.2, 441.5));
   block(U, MAT.porcelain, rect(1212.4, 393, 1228.6, 418.3), 76, 85); rod(U, MAT.black, [1228.6, 98, 401.8], [1219.9, 98, 403.2], .9); solid('up', rect(1210.1, 393, 1229.4, 420));   // 20.12.2026: against the wall's face
-  fb(U, MAT.mirror, Ew, 4, 42, .6, 1.6, 100, 165, {cast: false});
+  // its mirror: decorPr R-M46, 30 × 75 cm (20.12.2026, sandbox v73; was 38 × 65 cm)
 
   // -- lower floor (20.12.2026, sandbox port, interior.py LOW). Bedroom: bed 1.40 × 2.00 m on the north wall (no headboard), desk 1.20 ×
   // 0.60 m under the window, the wardrobe 50 cm deep to clear the door
@@ -1195,7 +1259,7 @@ function fixturesPr(){
   block(Lw, MAT.fabricDk, rect(645, 905, 730, 1085), F0 + 4, F0 + 40); block(Lw, MAT.fabricDk, rect(710, 905, 730, 1085), F0 + 40, F0 + 78);
   block(Lw, MAT.fabricDk, rect(645, 905, 710, 919), F0 + 40, F0 + 56); block(Lw, MAT.fabricDk, rect(645, 1071, 710, 1085), F0 + 40, F0 + 56); solid('low', rect(645, 905, 730, 1085));
   table(Lw, 'low', F0, 415, 1010, 485, 1080, 50);
-  block(Lw, MAT.rug, rect(480.6, 897.1, 635, 1092.3), F0, F0 + .8, {cast: false});
+  // the rug, the poufs and the bedroom's round rug: decorPr (20.12.2026, sandbox v73; was a rug at x 4.81–6.35)
   // office (old east playroom): a real 2.00 × 0.80 m desk 6 cm off the east wall with two screens, the window to the side; full-height oak
   // bookcase on the west wall; reading armchair under the window, its back to it
   table(Lw, 'low', F0, 964, 935, 1044, 1135, 74); chair(Lw, F0, 905, 1013, 'w');
@@ -1218,7 +1282,7 @@ function fixturesPr(){
     rod(Lw, MAT.black, [630, F0 + 115, 394.5], [630, F0 + 200, 394.5], .9); prim(Lw, MAT.black, new THREE.CylinderGeometry(5, 5, 2, 18), 630, F0 + 192, 399.4, [Math.PI / 2, 0, 0]);   // hand shower on its rail
     block(Lw, MAT.oakFront, rect(786, 502, 831, 618), F0 + 35, F0 + 76); block(Lw, MAT.quartz, rect(784, 500, 832, 620), F0 + 76, F0 + 80); solid('low', rect(784, 500, 832, 620));
     [530, 590].forEach(z => { oval(Lw, MAT.porcelain, 805, F0 + 85.5, z, 12, 18, 11); rod(Lw, MAT.black, [832, F0 + 98, z], [821, F0 + 98, z], 1); });
-    fb(Lw, MAT.mirror, E, 112, 222, .6, 1.6, F0 + 105, F0 + 190, {cast: false});
+    // the mirror over the vanity, backlit: decorPr S-M37, LED S-Z5 (20.12.2026, sandbox v73); the towel warmer on the ledge's wall: S-M38
     block(Lw, MAT.porcelain, rect(727.5, 393, 763.5, 446), F0 + 30, F0 + 42); block(Lw, MAT.black, rect(733.5, 393, 757.5, 393.6), F0 + 98, F0 + 114, {cast: false}); solid('low', rect(726, 393, 765, 450));
   })();
   // -- the garage's existing round post (photo annonce/23; not on the 1963 plans): under the RC beam near mid-span, position estimated
@@ -1279,17 +1343,225 @@ function fixturesPr(){
     cupboard(Lw, 'low', F0, rect(1463, 557, 1523, 617), 200);
     [rect(1651, 383, 1804, 427), rect(1651, 431, 1686, 600)].forEach(q => { block(Lw, MAT.rack, q, F0, F0 + 200); solid('low', q); });
     block(Lw, MAT.oak, rect(1925, 799, 2125, 859), F0 + 86, F0 + 90); [1930, 2115].forEach(x => block(Lw, MAT.dark, rect(x, 805, x + 5, 853), F0, F0 + 86)); block(Lw, MAT.oakFront, rect(1925, 797, 2125, 799), F0 + 110, F0 + 190); solid('low', rect(1925, 797, 2125, 859));
-    const Wk = frame(1911.8, 778, 1809, 1189.6, [2017.6, 992.2]);
-    [MAT.red, MAT.dark, MAT.white, MAT.dark, MAT.red, MAT.white].forEach((m, i) => fb(Lw, m, Wk, 60 + i * 15, 68 + i * 15, 18, 21, F0 + 4, F0 + 172));
-    [2079.5, 2037.6].forEach(x => {
-      [901.7, 1007].forEach(z => prim(Lw, MAT.black, new THREE.TorusGeometry(33, 2.6, 8, 32), x, F0 + 35, z, [0, Math.PI / 2, 0]));
-      const P = (y, z) => [x, F0 + y, z], hub = P(35, 901.7), fh = P(35, 1007), bb = P(32, 951), seat = P(88, 931.3), head = P(92, 988.5);
-      [[hub, seat], [seat, bb], [hub, bb], [bb, head], [seat, head], [head, fh]].forEach(([a, b]) => rod(Lw, MAT.steel, a, b, 1.6));
-      rod(Lw, MAT.black, [x - 22, F0 + 100, 990], [x + 22, F0 + 100, 990], 1.4); block(Lw, MAT.black, rect(x - 6, 925, x + 6, 948), F0 + 88, F0 + 93);
-    });
-    solid('low', rect(2011.2, 855.4, 2098.8, 1045.1));
+    // skis in a wall rack on the slanted west wall and two bikes, turned with the walls: decorPr S-M59–S-M61 (20.12.2026, sandbox v73; were
+    // six coloured boards on the west wall and two bikes along z at x 20.38 and 20.80)
   })();
   [[434.8, 640.8], [548.7, 986.9], [932.1, 986.9], [819.2, 715.6], [707.6, 554.4], [1437, 522.8], [1745.1, 502.8], [1126.2, 494.2], [1985.4, 989.6], [1525.8, 786.6], [1524.7, 1048.8], [1735.8, 890.5], [1160.9, 1113]].forEach(([x, z]) => disc(x, z));
+  decorPr();   // 20.12.2026 (sandbox v73 port): decor, lamps, LED strips, the fireplace and the chairs
+}
+// ---- 20.12.2026 (sandbox v73 port): decor, lamps and LED strips of the sandbox « maquette simple » (galatry-simple/maquette.html, MODELE
+// rez / sous meubles and lumieres), in the project state only, drawn with the sandbox's own meuble() recipes on this page's bins; the
+// fireplace (option B) and the dining and high chairs (About A Chair look) come the same way. The sandbox's plan frame is this page's
+// (V(x, z) = [x − CX, z − CZ]); wall-hung pieces sit on this page's wall faces (its partitions are 10 cm, the sandbox's 12 cm, its kitchen
+// south wall at z 7.786): the kitchen shelves 1.9 cm north, the dressing's mirror 1 cm south, the bins' front on this page's sink run.
+// What hangs from a ceiling goes in its ceiling group (hidden in the dollhouse view); cords reach this page's ceiling. No night mode: the
+// LED strips (lumieres) are thin profiles with a faint emissive material, lamps glow a little, nothing casts light. Material names say
+// what each thing is (the Blender renderer maps materials by name). The two bathroom niches and their LEDs are cut in the box-outs
+// (fixturesPr), the brown lime wall and the flush door are drawn with the bedroom
+const DECOR = {
+  up: [
+    {"id":"R-M85","type":"pierre","poly":[[1156,1172],[1246,1172],[1246,1237],[1156,1237]],"h":35,"ton":"noir"},
+    {"id":"R-M42","type":"foyer3","poly":[[1166,1192],[1236,1192],[1236,1237],[1166,1237]],"h":90,"bas":35,"vers":"n","cannele":true},
+    {"id":"R-M40","type":"hotte","poly":[[1166,1192],[1236,1192],[1236,1237],[1166,1237]],"h":211,"bas":90},
+    {"id":"R-M86","type":"tablettes","poly":[[1712,756.6],[1776,756.6],[1776,778.6],[1712,778.6]],"h":214,"bas":150,"vers":"n","n":2,"contenu":"deco"},
+    {"id":"R-M84","type":"cafe","poly":[[1806.9,597],[1844.9,597],[1844.9,633],[1806.9,633]],"h":128,"bas":90,"vers":"w","rot":13},
+    {"id":"R-M74","type":"tech","poly":[[1769.0,494.4],[1770.8,494.4],[1770.8,554.4],[1769.0,554.4]],"h":87,"bas":10,"rot":15.9},
+    {"id":"R-M28","type":"chaise","poly":[[1323.8,883.2],[1362.7,883.2],[1362.7,921.8],[1323.8,921.8]],"h":45,"vers":"e","modele":"aac"},
+    {"id":"R-M29","type":"chaise","poly":[[1325.3,941.6],[1363.6,941.6],[1363.6,980.3],[1325.3,980.3]],"h":45,"vers":"e","modele":"aac"},
+    {"id":"R-M30","type":"chaise","poly":[[1323.1,998.7],[1365.7,998.7],[1365.7,1039.3],[1323.1,1039.3]],"h":45,"vers":"e","modele":"aac"},
+    {"id":"R-M31","type":"chaise","poly":[[1319.9,1055.5],[1367.9,1055.5],[1367.9,1098.3],[1319.9,1098.3]],"h":45,"vers":"e","modele":"aac"},
+    {"id":"R-M32","type":"chaise","poly":[[1484.9,877.2],[1533.8,877.2],[1533.8,920.3],[1484.9,920.3]],"h":45,"vers":"w","modele":"aac"},
+    {"id":"R-M33","type":"chaise","poly":[[1486.4,936],[1535.3,936],[1535.3,979.2],[1486.4,979.2]],"h":45,"vers":"w","modele":"aac"},
+    {"id":"R-M34","type":"chaise","poly":[[1488.3,995],[1536.8,995],[1536.8,1038],[1488.3,1038]],"h":45,"vers":"w","modele":"aac"},
+    {"id":"R-M35","type":"chaise","poly":[[1490.4,1054],[1538.5,1054],[1538.5,1096.9],[1490.4,1096.9]],"h":45,"vers":"w","modele":"aac"},
+    {"id":"R-M36","type":"chaise","poly":[[1489,725.2],[1530.8,725.2],[1530.8,763.9],[1489,763.9]],"h":65,"vers":"n","modele":"aac","haut":true},
+    {"id":"R-M37","type":"chaise","poly":[[1544.2,725.2],[1586,725.2],[1586,763.9],[1544.2,763.9]],"h":65,"vers":"n","modele":"aac","haut":true},
+    {"id":"R-M55","type":"suspension","poly":[[1423.7,908.3],[1431.7,908.3],[1431.7,1068.3],[1423.7,1068.3]],"h":156,"bas":150,"modele":"lineaire"},
+    {"id":"R-M53","type":"tapis","poly":[[872,920],[1078,920],[1078,1100],[872,1100]],"h":1,"ton":"ecru"},
+    {"id":"R-M54","type":"lampadaire","poly":[[1180,1000],[1216,1000],[1216,1036],[1180,1036]],"h":160},
+    {"id":"R-M57","type":"plante","poly":[[1550,1174],[1596,1174],[1596,1220],[1550,1220]],"h":150},
+    {"id":"R-M62","type":"tapis","poly":[[1348,435],[1458,435],[1458,505],[1348,505]],"h":1,"rot":-12.3,"ton":"plinthe"},
+    {"id":"R-M48","type":"tapis","poly":[[425,890],[700,890],[700,1100],[425,1100]],"h":1,"ton":"jute"},
+    {"id":"R-M49","type":"suspension","poly":[[420.5,799.5],[457.5,799.5],[457.5,836.5],[420.5,836.5]],"h":168,"bas":72,"modele":"cocon"},
+    {"id":"R-M50","type":"suspension","poly":[[666.5,799.5],[703.5,799.5],[703.5,836.5],[666.5,836.5]],"h":168,"bas":72,"modele":"cocon"},
+    {"id":"R-M51","type":"rideau","poly":[[432,1171],[470,1171],[470,1181],[432,1181]],"h":222,"ton":"sable"},
+    {"id":"R-M52","type":"rideau","poly":[[632,1171],[772,1171],[772,1181],[632,1181]],"h":222,"ton":"sable"},
+    {"id":"R-M69","type":"ventilateur","poly":[[525,935],[655,935],[655,1065],[525,1065]],"h":242,"bas":234},
+    {"id":"R-M44","type":"miroir","poly":[[608,545],[611,545],[611,655],[608,655]],"h":195,"bas":110,"vers":"e"},
+    {"id":"R-M46","type":"miroir","poly":[[1226.4,398],[1229.4,398],[1229.4,428],[1226.4,428]],"h":190,"bas":115,"vers":"w"},
+    {"id":"R-M47","type":"miroir","poly":[[429.5,780],[509.5,780],[509.5,783],[429.5,783]],"h":200,"bas":10,"vers":"n"}],
+  low: [
+    {"id":"S-M33","type":"lampe","poly":[[451,403],[473,403],[473,425],[451,425]],"h":86,"bas":50},
+    {"id":"S-M36","type":"tapis","poly":[[370,606],[490,606],[490,726],[370,726]],"h":1,"ton":"bleu","rond":true},
+    {"id":"S-M48","type":"tapis","poly":[[500,870],[635,870],[635,1090],[500,1090]],"h":1,"ton":"ocre"},
+    {"id":"S-M45","type":"pouf","poly":[[433,968],[467,968],[467,1002],[433,1002]],"h":30,"ton":"ocre"},
+    {"id":"S-M46","type":"pouf","poly":[[493,1028],[527,1028],[527,1062],[493,1062]],"h":30,"ton":"terre"},
+    {"id":"S-M47","type":"pouf","poly":[[433,1088],[467,1088],[467,1122],[433,1122]],"h":30,"ton":"bleu"},
+    {"id":"S-M37","type":"miroir","poly":[[829,505],[832,505],[832,615],[829,615]],"h":190,"bas":105,"vers":"w"},
+    {"id":"S-M38","type":"radiateur","poly":[[608,586],[617,586],[617,632],[608,632]],"h":170,"bas":70,"vers":"e"},
+    {"id":"S-M51","type":"lampadaire","poly":[[745,1125],[781,1125],[781,1161],[745,1161]],"h":150},
+    {"id":"S-M53","type":"tapis","poly":[[1550.5,807],[1690.5,807],[1690.5,1067],[1550.5,1067]],"h":1,"rot":-14,"ton":"ecru"},
+    {"id":"S-M55","type":"lampadaire","poly":[[1431.4,1004.9],[1467.4,1004.9],[1467.4,1040.9],[1431.4,1040.9]],"h":160},
+    {"id":"S-M68","type":"pouf","poly":[[1557.9,757.8],[1622.9,757.8],[1622.9,822.8],[1557.9,822.8]],"h":40,"ton":"ecru"},
+    {"id":"S-M69","type":"pouf","poly":[[1515.9,822.5],[1580.9,822.5],[1580.9,887.5],[1515.9,887.5]],"h":40,"ton":"sauge"},
+    {"id":"S-M70","type":"pouf","poly":[[1497.8,894.2],[1562.8,894.2],[1562.8,959.2],[1497.8,959.2]],"h":40,"ton":"terre"},
+    {"id":"S-M71","type":"pouf","poly":[[1504.2,971.1],[1569.2,971.1],[1569.2,1036.1],[1504.2,1036.1]],"h":40,"ton":"couette"},
+    {"id":"S-M65","type":"ecran","poly":[[1849.5,850.2],[1859.5,850.2],[1859.5,1090.2],[1849.5,1090.2]],"h":250,"bas":88,"vers":"w","rot":-14},
+    {"id":"S-M66","type":"projecteur","poly":[[1538.9,878],[1568.9,878],[1568.9,911],[1538.9,911]],"h":233,"bas":220,"vers":"e","rot":-14},
+    {"id":"S-M59","type":"velo","poly":[[2040.6,981],[2090.6,981],[2090.6,1156],[2040.6,1156]],"h":102,"vers":"s","rot":-13.56,"ton":"sauge"},
+    {"id":"S-M60","type":"velo","poly":[[1987,968],[2037,968],[2037,1143],[1987,1143]],"h":102,"vers":"s","rot":-13.56,"ton":"terre"},
+    {"id":"S-M61","type":"skis","poly":[[1836.9,1046.7],[1860.9,1046.7],[1860.9,1176.7],[1836.9,1176.7]],"h":190,"vers":"e","rot":-15.3}]};
+const LEDS = {
+  up: [
+    {"id":"R-Z1","a":[608,781.5],"b":[706,781.5],"vers":"n"},
+    {"id":"R-Z2","a":[1026,662.2],"b":[1241,662.2],"vers":"s"},
+    {"id":"R-Z3","a":[1026,574.8],"b":[1241,574.8],"vers":"n"},
+    {"id":"R-Z4","a":[1290.6,394],"b":[1290.6,481],"vers":"e"},
+    {"id":"R-Z5","a":[824.6,800],"b":[824.6,1180],"vers":"e"},
+    {"id":"R-Z6","a":[350,796.6],"b":[703,796.6],"vers":"s","bas":3},
+    {"id":"R-Z7","a":[461.6,832],"b":[461.6,992],"vers":"w","bas":9},
+    {"id":"R-Z8","a":[662.4,832],"b":[662.4,992],"vers":"e","bas":9},
+    {"id":"R-Z9","a":[609,542],"b":[609,658],"vers":"e","bas":43},
+    {"id":"R-Z10","a":[608.6,546],"b":[608.6,654],"vers":"e","bas":196},
+    {"id":"R-Z11","a":[608.6,546],"b":[608.6,654],"vers":"e","bas":109},
+    {"id":"R-Z12","a":[610,393.6],"b":[811,393.6],"vers":"s"},
+    {"id":"R-Z13","a":[1025.6,394],"b":[1025.6,481],"vers":"e"},
+    {"id":"R-Z14","a":[440.6,542],"b":[440.6,658],"vers":"e"},
+    {"id":"R-Z15","a":[379.4,542],"b":[379.4,658],"vers":"w"},
+    {"id":"R-Z16","a":[262,453.4],"b":[536,453.4],"vers":"s","bas":219},
+    {"id":"R-Z17","a":[535.4,453],"b":[535.4,664],"vers":"w","bas":219},
+    {"id":"R-Z18","a":[1754,393.6],"b":[1800,393.6],"vers":"s","bas":149},
+    {"id":"R-Z19","a":[1851.5,611],"b":[1891.5,777],"vers":[-0.972,0.234],"bas":149},
+    {"id":"R-Z20","a":[1486,716],"b":[1611,716],"vers":"s","bas":84},
+    {"id":"R-Z21","a":[824.6,896],"b":[824.6,1028],"vers":"e","bas":147},
+    {"id":"R-Z23","a":[301.9,467.2],"b":[266.7,613],"vers":[0.972,0.234],"bas":219}],
+  low: [
+    {"id":"S-Z2","a":[747,781.5],"b":[952,781.5],"vers":"n"},
+    {"id":"S-Z3","a":[346,731.6],"b":[589,731.6],"vers":"n"},
+    {"id":"S-Z4","a":[831,502],"b":[831,618],"vers":"w","bas":43},
+    {"id":"S-Z5","a":[831.4,506],"b":[831.4,614],"vers":"w","bas":191},
+    {"id":"S-Z6","a":[683.4,395],"b":[683.4,632],"vers":"e"},
+    {"id":"S-Z7","a":[361,794.6],"b":[632,794.6],"vers":"s","bas":60},
+    {"id":"S-Z8","a":[1043.8,937],"b":[1043.8,1133],"vers":"w","bas":76},
+    {"id":"S-Z11","a":[1118.1,931],"b":[1118.1,1033],"vers":"e","bas":82},
+    {"id":"S-Z12","a":[1134.4,1059],"b":[1134.4,1102],"vers":"e"},
+    {"id":"S-Z14","a":[1652,427.6],"b":[1803,427.6],"vers":"s","bas":198},
+    {"id":"S-Z15","a":[1222.9,448],"b":[1222.9,504],"vers":"w","bas":144}]};
+function decorPr(){
+  const rnd = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };   // the sandbox's repeatable noise
+  const bb = p => [Math.min(...p.map(q => q[0])), Math.min(...p.map(q => q[1])), Math.max(...p.map(q => q[0])), Math.max(...p.map(q => q[1]))];
+  const fr = (r, vers) => { const [x0, z0, x1, z1] = r;   // the sandbox's frame(): u across, v from the back (0) to the front (D), the front facing vers
+    if (vers === 'n') return {W: x1 - x0, D: z1 - z0, P: (u, v) => [x1 - u, z1 - v]};
+    if (vers === 'e') return {W: z1 - z0, D: x1 - x0, P: (u, v) => [x0 + v, z1 - u]};
+    if (vers === 'w') return {W: z1 - z0, D: x1 - x0, P: (u, v) => [x1 - v, z0 + u]};
+    return {W: x1 - x0, D: z1 - z0, P: (u, v) => [x0 + u, z0 + v]}; };
+  let S = U, C = 'upCeil';   // the level's shell and ceiling groups
+  const box = (x0, z0, x1, z1, y0, y1, m, g = S) => { if (y1 > y0 + .01 && x1 - x0 > .05 && z1 - z0 > .05) block(g, m, rect(x0, z0, x1, z1), y0, y1); };
+  const cyl = (x, z, r, y0, y1, m, seg = 16, g = S) => { if (y1 > y0 + .01) prim(g, m, new THREE.CylinderGeometry(r, r, y1 - y0, seg), x, (y0 + y1) / 2, z); };
+  const lbox = (F, u0, v0, u1, v1, y0, y1, m, g = S) => { const a = F.P(u0, v0), b = F.P(u1, v1); box(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1]), y0, y1, m, g); };
+  const lcyl = (F, u, v, r, y0, y1, m, seg = 16, g = S) => { const p = F.P(u, v); cyl(p[0], p[1], r, y0, y1, m, seg, g); };
+  const ltube = (F, a, b, r, m, g = S) => { const p = F.P(a[0], a[1]), q = F.P(b[0], b[1]); if (Math.hypot(q[0] - p[0], b[2] - a[2], q[1] - p[1]) > .1) rod(g, m, [p[0], a[2], p[1]], [q[0], b[2], q[1]], r); };
+  const lball = (F, u, v, r, y, m, g = S) => { const p = F.P(u, v); prim(g, m, new THREE.SphereGeometry(r, 14, 10), p[0], y, p[1]); };
+  const RUG = {jute: MAT.rug_jute, ecru: MAT.rug_ecru, plinthe: MAT.rug_entrance, bleu: MAT.rug_blue, ocre: MAT.rug_ochre};
+  const POUF = {ecru: MAT.pouf_ecru, sauge: MAT.pouf_sage, terre: MAT.pouf_terracotta, couette: MAT.pouf_oatmeal, ocre: MAT.pouf_ochre, bleu: MAT.pouf_blue};
+  const aac = (F, f, s, haut) => {   // Hay About A Chair look: splayed oak legs under a small frame, white shell seat, curved back band on a central spine; haut = bar version with a footrest ring
+    const W = F.W, D = F.D, R = Math.min(W / 2 - 1.5, D * .5), vc = D * .55, e = haut ? 3 : 2, y1 = s - 5, k = haut ? 14 : 9, H = 16;   // s = seat surface
+    const legs = [[5, 6], [W - 5, 6], [W - 5, D - 5], [5, D - 5]].map(([u, v]) => [[u + (u < W / 2 ? -e : e), v + (v < D / 2 ? -e : e), f], [u, v, y1]]);
+    legs.forEach(([a, b]) => ltube(F, a, b, 1.4, MAT.oak)); lbox(F, 6, 7, W - 6, D - 6, y1, s - 2.5, MAT.oak);
+    if (haut){ const t = 26 / (y1 - f), at = ([a, b]) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, f + 26]; legs.forEach((l, i) => ltube(F, at(l), at(legs[(i + 1) % 4]), 1, MAT.oak)); }
+    lbox(F, 2, 5, W - 2, D - 1.5, s - 2.5, s, MAT.shell_white); lbox(F, W / 2 - 6, vc - R + .3, W / 2 + 6, vc - R + 2.3, s, s + k + 1, MAT.shell_white);
+    const p = F.P(W / 2, vc), bk = F.P(W / 2, 0), tb = Math.atan2(bk[0] - p[0], bk[1] - p[1]), L = 2.7;
+    prim(S, MAT.shell_white, new THREE.CylinderGeometry(R, R, H, 22, 1, true, tb - L / 2, L), p[0], s + k + H / 2, p[1]);
+  };
+  const piece = (m, lvl) => {
+    if (m.rot){   // turned piece: drawn straight, then turned round its middle (the sandbox's group turn)
+      const q = bb(m.poly), cx = (q[0] + q[2]) / 2 - CX, cz = (q[1] + q[3]) / 2 - CZ;
+      XF = new THREE.Matrix4().makeTranslation(cx, 0, cz).multiply(new THREE.Matrix4().makeRotationY(m.rot * Math.PI / 180)).multiply(new THREE.Matrix4().makeTranslation(-cx, 0, -cz));
+      piece(Object.assign({}, m, {rot: 0}), lvl); XF = null; return;
+    }
+    const f = lvl === 'up' ? 0 : F0, ceil = (x, z) => lvl === 'up' ? LV.up.ceil(x, z) : G.hs.LOW_CEIL;
+    S = lvl === 'up' ? U : Lw; C = lvl === 'up' ? 'upCeil' : 'lowCeil';
+    const r = bb(m.poly), top = f + m.h, b = f + (m.bas || 0), cx = (r[0] + r[2]) / 2, cz = (r[1] + r[3]) / 2;
+    const F = fr(r, m.vers || 's'); if (m.inverse){ const P0 = F.P; F.P = (u, v) => P0(F.W - u, v); }
+    switch (m.type){
+      case 'tapis': { const t = RUG[m.ton] || MAT.rug_ecru; if (m.rond) cyl(cx, cz, Math.min(F.W, F.D) / 2, f, f + 1, t, 48); else box(r[0], r[1], r[2], r[3], f, f + 1, t); break; }
+      case 'lampadaire': lcyl(F, F.W / 2, F.D / 2, 13, f, f + 2, MAT.black, 24); lcyl(F, F.W / 2, F.D / 2, 1, f + 2, top - 24, MAT.black, 8); lcyl(F, F.W / 2, F.D / 2, F.W / 2, top - 26, top, MAT.lampshade_linen, 28);
+        solid(lvl, rect(cx - 13, cz - 13, cx + 13, cz + 13)); break;
+      case 'lampe': lcyl(F, F.W / 2, F.D / 2, F.W * .22, b, b + (top - b) * .5, MAT.terracotta, 20); lcyl(F, F.W / 2, F.D / 2, F.W / 2, b + (top - b) * .45, top, MAT.lampshade_linen, 24); break;
+      case 'suspension':
+        if (m.modele === 'lineaire'){   // long bar pendant on one central drop, a LED strip under it
+          block(S, MAT.black, m.poly, b, top); box(r[0] + 1.2, r[1] + 1.2, r[2] - 1.2, r[3] - 1.2, b - .6, b, MAT.led);
+          const c = ceil(cx, cz); cyl(cx, cz, .5, top, c, MAT.black, 8, C); cyl(cx, cz, 6, c - 2, c, MAT.black, 20, C); break; }
+        if (m.modele === 'cocon'){   // tall felt cocoon, open at the bottom, a bulb inside, on a cord
+          const R = F.W / 2, H = top - b, k = [[.5, 0], [.74, .07], [.94, .2], [1, .32], [.93, .46], [.7, .64], [.43, .81], [.2, .94], [.08, 1]];
+          prim(S, MAT.felt_cocoon, new THREE.LatheGeometry(k.map(([q, y]) => new THREE.Vector2(q * R, y * H)), 11), cx, b, cz, [0, cx, 0]);
+          prim(S, MAT.led, new THREE.SphereGeometry(4.5, 14, 10), cx, b + 9, cz, null, false); cyl(cx, cz, .6, top - 1, ceil(cx, cz), MAT.black, 8, C); break; }
+        break;
+      case 'rideau': { const al = F.W >= F.D, L = al ? F.W : F.D, n = Math.max(3, Math.round(L / 7)), t = (x, z) => Math.min(top, ceil(x, z) - .5);   // pleats, every other one 2 cm forward, up to the ceiling at most
+        for (let i = 0; i < n; i++){ const a = L * i / n, c = L * (i + 1) / n, o = i % 2 ? 2 : 0, p = al ? F.P(a, o) : F.P(o, a), q = al ? F.P(c, F.D - 2 + o) : F.P(F.W - 2 + o, c);
+          block(S, MAT.linen_curtain, rect(Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[0], q[0]), Math.max(p[1], q[1])), f + 1, t); }
+        break; }
+      case 'plante': { const R = Math.min(F.W, F.D) / 2, u = F.W / 2, v = F.D / 2; lcyl(F, u, v, R * .62, f, f + 34, MAT.terracotta, 24); lcyl(F, u, v, 1.6, f + 34, top - R, MAT.wood_stem, 8);
+        [[0, 0, .86, 0], [.4, .2, .62, -.75], [-.38, .3, .6, -.5], [.05, -.42, .58, -1.05], [-.1, .1, .5, .75]].forEach(([a, c, q, y]) => lball(F, u + a * R, v + c * R, q * R, top - R * 1.2 + y * R, MAT.plant_leaf));
+        solid(lvl, rect(cx - R * .62, cz - R * .62, cx + R * .62, cz + R * .62)); break; }
+      case 'ventilateur': { const R = F.W / 2, c = ceil(cx, cz);   // ceiling fan: motor with a light under it, rod and canopy, 3 thin walnut blades
+        cyl(cx, cz, 8, b - 3, b + 7, MAT.slate, 24, C); cyl(cx, cz, 6, b - 4.5, b - 3, MAT.led, 24, C); cyl(cx, cz, 1.2, b + 7, c, MAT.slate, 8, C); cyl(cx, cz, 5, c - 6, c, MAT.slate, 20, C);
+        for (let i = 0; i < 3; i++){ const s = new THREE.Shape(); s.moveTo(6, -3); s.lineTo(R * .45, -6.5); s.lineTo(R - 3, -5); s.lineTo(R, 0); s.lineTo(R - 3, 4); s.lineTo(R * .45, 5.5); s.lineTo(6, 3);
+          const q = new THREE.ExtrudeGeometry(s, {depth: 1, bevelEnabled: false}); q.rotateX(-Math.PI / 2 + .12); prim(C, MAT.walnut, q, cx, b + 2, cz, [0, .5 + i * 2.0944, 0]); }
+        break; }
+      case 'miroir': lbox(F, 0, 0, F.W, F.D - .6, b, top, MAT.black); lbox(F, 1.2, F.D - .6, F.W - 1.2, F.D, b + 1.2, top - 1.2, MAT.mirror); break;
+      case 'radiateur': [4, F.W - 4].forEach(u => ltube(F, [u, F.D - 3, b], [u, F.D - 3, top], 1.5, MAT.black)); for (let y = b + 5; y < top - 2; y += 9) ltube(F, [4, F.D - 3, y], [F.W - 4, F.D - 3, y], 1, MAT.black); break;
+      case 'tech': block(S, MAT.white, m.poly, b, top); break;   // the sorting bins' drawer front under the sink
+      case 'cafe': { const W = F.W, Dp = F.D, h = top - b, g = top - h * .36;   // espresso machine, Linea Mini look: steel box, head panel over the group, portafilter, drip tray, steam wand, cup rail on top
+        lbox(F, 1, 1, W - 1, Dp - 8, b, b + 3, MAT.black); lbox(F, 0, 0, W, Dp - 10, b + 3, top - 1, MAT.steel); lbox(F, 0, Dp - 10, W, Dp - 2, g, top - 1, MAT.steel);
+        lbox(F, 3, Dp - 12, W - 3, Dp, b + 3, b + 6, MAT.black); lcyl(F, W / 2, Dp - 6, 3.6, g - 5, g, MAT.steel); lcyl(F, W / 2, Dp - 6, 3.4, g - 8.5, g - 5, MAT.black);
+        ltube(F, [W / 2, Dp - 3, g - 7], [W / 2, Dp + 9, g - 9], 1.1, MAT.black); ltube(F, [W - 5, Dp - 4, g - 2], [W - 4, Dp + 1, b + 13], .55, MAT.steel);
+        lbox(F, W / 2 - 1, Dp - 2, W / 2 + 1, Dp + 1.5, top - 9, top - 6, MAT.black); [1, W - 2].forEach(u => lbox(F, u, 2, u + 1, Dp - 4, top - 1, top + 3, MAT.steel)); break; }
+      case 'chaise': if (m.modele === 'aac') aac(F, f, top, m.haut); break;
+      case 'pouf': { const R = Math.min(F.W, F.D) / 2, c = POUF[m.ton] || MAT.pouf_oatmeal;   // floor pouf: soft cylinder, rounded top and foot
+        cyl(cx, cz, R * .92, f, f + 3, c, 28); cyl(cx, cz, R, f + 3, top - 5, c, 28); cyl(cx, cz, R * .9, top - 5, top, c, 28); solid(lvl, rect(cx - R, cz - R, cx + R, cz + R)); break; }
+      case 'ecran': lbox(F, 0, 0, F.W, F.D, top - 9, top, MAT.white, C); break;   // the motorised screen's case under the ceiling, the screen rolled up
+      case 'projecteur': { const c = ceil(cx, cz), y = b + (top - b) / 2;   // ceiling projector, lens towards vers, rod up to the ceiling
+        lbox(F, 0, 0, F.W, F.D, b, top, MAT.white, C); ltube(F, [F.W * .3, F.D - 1, y], [F.W * .3, F.D + 1.5, y], 3.8, MAT.blackGlass, C);
+        lcyl(F, F.W / 2, F.D / 2, 1.3, top, c, MAT.black, 8, C); lcyl(F, F.W / 2, F.D / 2, 5, c - 1.5, c, MAT.black, 20, C); break; }
+      case 'velo': { const u = F.W / 2, R = 36, a = R, c = F.D - R, mt = m.ton === 'terre' ? MAT.bike_terracotta : MAT.bike_sage;   // bike along v: two 29-inch wheels, frame, saddle, handlebar
+        const wheel = v => { const p = F.P(u, v), q = F.P(u + 1, v); prim(S, MAT.rubber, new THREE.TorusGeometry(R - 3, 3, 8, 28), p[0], f + R, p[1], [0, Math.atan2(-(q[1] - p[1]), q[0] - p[0]) + Math.PI / 2, 0]); };
+        const bar = (p, q, rr = 1.8, mm = mt) => ltube(F, [u, p[0], f + p[1]], [u, q[0], f + q[1]], rr, mm);
+        wheel(a); wheel(c); const bk = [a + 44, 32], st = [a + 32, 76], hd = [c - 24, 82];
+        bar([a, R], bk); bar([a, R], st, 1.2); bar(bk, st); bar(bk, hd, 2.4); bar(st, hd, 2); bar(hd, [c, R], 1.8, MAT.black); bar(st, [a + 28, 94], 1.3, MAT.black); bar(hd, [c - 28, 100], 1.4, MAT.black);
+        lbox(F, u - 6, a + 16, u + 6, a + 42, f + 94, f + 98, MAT.black); ltube(F, [2, c - 30, f + 101], [F.W - 2, c - 30, f + 101], 1.3, MAT.black); break; }
+      case 'skis': { const K = [MAT.ski_terracotta, MAT.ski_blue, MAT.black, MAT.ski_ochre, MAT.white];   // wall rack, pairs of skis standing in it
+        [40, 150].forEach(y => lbox(F, 0, 0, F.W, 4, f + y, f + y + 8, MAT.oak));
+        for (let u = 8, i = 0; u < F.W - 10; u += 16, i++) [0, 4].forEach(k => lbox(F, u, 5 + k, u + 9, 7 + k, f + 3, f + 162 + 18 * rnd(i, 3), K[i % 5]));
+        break; }
+      case 'pierre': block(S, m.ton === 'noir' ? MAT.marble_black : MAT.quartz, m.poly, b, top); solid(lvl, m.poly); break;   // the fireplace's black marble plinth
+      case 'foyer3': { const gl = MAT.glass_fire, y0 = b + 4, y1 = top - 3;   // firebox glazed on its front and both sides (v = D front, v = 0 against the wall): dark stone bed, flames, fluted black back
+        lbox(F, 0, 0, F.W, F.D, b, y0, MAT.stone_bed); lbox(F, 0, 0, F.W, F.D, y1, top, MAT.black);
+        if (m.cannele) for (let u = 0; u < F.W - 1; u += 3.5) lbox(F, u, 0, u + 2, 2.5, y0, y1, MAT.black);
+        lbox(F, 0, 0, F.W, 1.2, y0, y1, MAT.black);
+        lbox(F, .3, F.D - .8, F.W - .3, F.D, y0, y1, gl); lbox(F, 0, 2.5, .8, F.D, y0, y1, gl); lbox(F, F.W - .8, 2.5, F.W, F.D, y0, y1, gl);
+        for (let i = 0; i < 11; i++) lcyl(F, F.W * (.1 + .8 * i / 10), F.D * (.3 + .4 * ((i * 37) % 7) / 6), 2.4, y0, y0 + 2.5, MAT.slate, 10);
+        const nf = Math.max(3, Math.round(F.W / 13)); for (let i = 0; i < nf; i++){ const u = F.W * (.14 + .72 * i / (nf - 1)), hh = Math.min(y1 - y0 - 8, 15 + 9 * ((i * 5) % 3)), p = F.P(u, F.D * .5);
+          prim(S, MAT.flame, new THREE.ConeGeometry(3.4, hh, 10), p[0], y0 + 2 + hh / 2, p[1], null, false); prim(S, MAT.flame_core, new THREE.ConeGeometry(1.7, hh * .55, 8), p[0], y0 + 2 + hh * .28, p[1], null, false); }
+        break; }
+      case 'hotte': block(S, MAT.plaster, m.poly, b, (x, z) => ceil(x, z)); solid(lvl, m.poly); break;   // plastered hood from 'bas' up to the sloping ceiling
+      case 'tablettes': { const n = m.n || 2;   // wall shelves; deco: vases, bowls and jars
+        for (let i = 0; i < n; i++){ const y = b + (top - b) * i / n; lbox(F, 0, 0, F.W, F.D, y, y + 3, MAT.oak);
+          if (m.contenu === 'deco') for (let u = 10; u < F.W - 8; u += 17){ const k = rnd(u, i + 3), v = F.D / 2; if (k < .2) continue;
+            if (k < .5) lcyl(F, u, v, 4.2, y + 3, y + 19 + 8 * rnd(i, u), MAT.terracotta); else if (k < .75) lcyl(F, u, v, 7.5, y + 3, y + 8, MAT.white, 20); else lcyl(F, u, v, 4.5, y + 3, y + 15, MAT.blackGlass); } }
+        break; }
+    }
+    if (m.type === 'velo') solid(lvl, m.poly);
+  };
+  ['up', 'low'].forEach(lvl => DECOR[lvl].forEach(m => piece(m, lvl)));
+  // LED strips: a 1.5 cm profile from a to b, 1.8 cm high at 'bas' (3 cm by default), on the side it shines to (vers)
+  const DV = {n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0]};
+  ['up', 'low'].forEach(lvl => LEDS[lvl].forEach(l => { const f = lvl === 'up' ? 0 : F0, d = Array.isArray(l.vers) ? l.vers : DV[l.vers], y = f + (l.bas || 3), a = l.a, b = l.b;
+    block(lvl === 'up' ? U : Lw, MAT.led, [a, b, [b[0] + d[0] * 1.5, b[1] + d[1] * 1.5], [a[0] + d[0] * 1.5, a[1] + d[1] * 1.5]], y - 1, y + .8, {cast: false}); }));
+  // S-Z1: a strip under each nosing of the stair, both flights (this page's stair: STAIR below, 1964 sheet 32/11)
+  { const x0 = 835.5, xm = 929.2, x1 = 1019, zL = 473, zT = 635, zB = 662, LD = G.hs.LANDING, LF = G.hs.LOW_F, tu = (zT - zL) / 6, tl = (zB - zL) / 7, ru = -LD / 7, rl = (LD - LF) / 8;
+    for (let k = 1; k <= 6; k++){ const z = zT - tu * k, y = -ru * k; block(Lw, MAT.led, rect(x0 + 9, z - 1.5, xm - 9, z), y - 3.5, y - 2, {cast: false}); }
+    for (let k = 1; k <= 7; k++){ const z = zL + tl * k, y = LD - rl * k; block(Lw, MAT.led, rect(xm + 9, z, x1 - 14, z + 1.5), y - 3.5, y - 2, {cast: false}); } }
 }
 // roof, per state: the project's roof windows, if any (G.up.sky; none since 06.11.2026: 78 × 118 cm, set straight into the ceiling: white lining, anthracite frame, glass)
 // and neither the fireplace stack nor the boiler flue (the site model takes both down in the project); the small vent stays
@@ -1405,8 +1677,8 @@ const INFO_EX = {
 };
 // the project: layout from the project plans (base variant, kitchen upstairs, glazed south façade); finishes and fittings are assumptions
 const INFO_PR = {
-  u_vie: ['Grandes dalles grises 60 × 120 dans la cuisine seulement, à bords droits contre le parquet (dans le prolongement du mur du décrochement de l\'entrée et sur la ligne du mur de la terrasse) ; parquet chêne huilé ailleurs, entrée comprise', 'Enduit lisse, peinture blanche', 'Fermacell peint en blanc, en pente (lambris déposé)', 'plan', 'Cuisine, séjour et salle à manger réunis (68 m²), ouverts sur l\'entrée : la cheminée d\'angle, le pilier et la poutre entre séjour et salle à manger disparaissent, comme le conduit de l\'ancienne chaudière. Sous le faîte, un bout de mur de 1,20 m reste au milieu, entre le salon et la salle à manger (l\'ancien trumeau prolongé) : il remplace l\'ancien mur porteur. Mur de colonnes de 2,37 m depuis le mur du décrochement de l\'entrée (réfrigérateur-congélateur intégré, garde-manger, armoire, fours), plan en L avec l\'évier sous la fenêtre est, armoires hautes de 35 cm au-dessus du plan, des deux côtés de la fenêtre, îlot en L de 2,2 m² d\'une seule tranche de quartzite clair (retombées jusqu\'au sol à l\'ouest et au nord, caisson blanc), une branche le long du plan de travail en biais avec la plaque à fleur et son aspiration intégrée, une branche vers le séjour avec 2 chaises hautes, au moins 0,9 m de passage tout autour, table de 8 places orientée nord-sud le long de la baie vitrée est, canapé d\'angle « Gina » (grand côté face à la TV sur le mur de la chambre, méridienne face au lac), table basse, fauteuil dans l\'angle sud-ouest, cheminée minimaliste dans la colonne de 50 cm entre les deux baies (20.12.2026) ; la porte de la cuisine sur la terrasse est condamnée (bas muré, fenêtre et vitrage jusqu\'au toit), le plan de travail tourne le coin. Escalier ouvert avec un garde-corps vitré droit au-dessus de la volée basse, le mur côté couloir du W-C gardé, fenêtre nord jusqu\'au sol côté escalier, pas de fenêtre de toit (le toit s\'isole par l\'intérieur), deux vitrages fixes jusqu\'au sol au sud, d\'une seule pièce, sans ouvrant ni garde-corps, terrasse bordée d\'un garde-corps en verre. Matériaux supposés.'],
-  u_ch2: ['Parquet chêne', 'Peinture blanche', 'Fermacell peint en blanc', 'plan', 'Ancienne chambre sud. Porte au bout est du mur du couloir (11.11.2026). Le lit de 2,00 × 2,00 m est contre le mur nord, sans tête de lit, et regarde la porte-fenêtre côté lac ; chevets ronds des deux côtés, banc en bois massif au pied du lit (1,33 m libres jusqu\'à la fenêtre, 20.12.2026) ; étagères ouvertes en chêne de 40 cm le long du mur du salon, dès la porte.'],
+  u_vie: ['Grandes dalles grises 60 × 120 dans la cuisine seulement, à bords droits contre le parquet (dans le prolongement du mur du décrochement de l\'entrée et sur la ligne du mur de la terrasse) ; parquet chêne huilé ailleurs, entrée comprise', 'Enduit lisse, peinture blanche', 'Fermacell peint en blanc, en pente (lambris déposé)', 'plan', 'Cuisine, séjour et salle à manger réunis (68 m²), ouverts sur l\'entrée : la cheminée d\'angle, le pilier et la poutre entre séjour et salle à manger disparaissent, comme le conduit de l\'ancienne chaudière. Sous le faîte, un bout de mur de 1,20 m reste au milieu, entre le salon et la salle à manger (l\'ancien trumeau prolongé) : il remplace l\'ancien mur porteur. Mur de colonnes de 2,37 m depuis le mur du décrochement de l\'entrée (réfrigérateur-congélateur intégré, garde-manger, armoire, fours), plan en L avec l\'évier sous la fenêtre est (retour sud de 40 cm de profondeur, deux tablards en chêne sur le pan de mur plein à côté de sa fenêtre, 20.12.2026), armoires hautes de 35 cm au-dessus du plan, des deux côtés de la fenêtre, îlot en L de 2,2 m² d\'une seule tranche de quartzite clair (retombées jusqu\'au sol à l\'ouest et au nord, caisson blanc), une branche le long du plan de travail en biais avec la plaque à fleur et son aspiration intégrée, une branche vers le séjour avec 2 chaises hautes, au moins 0,9 m de passage tout autour, table de 8 places orientée nord-sud le long de la baie vitrée est, canapé d\'angle « Gina » (grand côté face à la TV sur le mur de la chambre, méridienne face au lac), table basse, fauteuil dans l\'angle sud-ouest, cheminée en bloc de 70 cm devant le trumeau de 50 cm entre les deux baies (option B, 20.12.2026) : socle en marbre noir de 90 × 65 cm, foyer vitré sur trois côtés de 70 × 45 cm, hotte enduite jusqu\'au plafond, combustible à choisir ; chaises type About A Chair, suspension linéaire de 1,60 m au-dessus de la table, tapis, lampadaire, plante, machine à café ; la porte de la cuisine sur la terrasse est condamnée (bas muré, fenêtre et vitrage jusqu\'au toit), le plan de travail tourne le coin. Escalier ouvert avec un garde-corps vitré droit au-dessus de la volée basse, le mur côté couloir du W-C gardé, fenêtre nord jusqu\'au sol côté escalier, pas de fenêtre de toit (le toit s\'isole par l\'intérieur), deux vitrages fixes jusqu\'au sol au sud, d\'une seule pièce, sans ouvrant ni garde-corps, terrasse bordée d\'un garde-corps en verre. Matériaux supposés.'],
+  u_ch2: ['Parquet chêne', 'Peinture blanche ; enduit à la chaux brun sur tout le mur nord', 'Fermacell, enduit taupe', 'plan', 'Ancienne chambre sud. Porte au bout est du mur du couloir (11.11.2026), affleurante à huisserie invisible, battant enduit comme le mur (20.12.2026). Le lit de 2,00 × 2,00 m est contre le mur nord, sans tête de lit, et regarde la porte-fenêtre côté lac ; chevets ronds des deux côtés, banc en bois massif au pied du lit (1,33 m libres jusqu\'à la fenêtre, 20.12.2026) ; étagères ouvertes en chêne de 40 cm le long du mur du salon, dès la porte. Suspensions cocon au-dessus des chevets, LED rasante au pied du mur enduit, tapis en jute, rideaux sable, ventilateur de plafond (20.12.2026).'],
   u_bain: ['Grès cérame grand format', 'Grès cérame jusqu\'à 2,10 m', 'Fermacell peint en blanc', 'plan', 'Salle de bain refaite à sa place (6,5 m²), porte sur le couloir comme aujourd\'hui : douche à l\'italienne de 2,04 × 1,00 m sous la fenêtre (caniveau, vitre fixe de 0,93 m côté WC, entrée à gauche), siège maçonné carrelé le long du mur ouest jusqu\'au meuble vasque ; mitigeur encastré dans le décrochement de 17 cm au fond, qui continue en bâti du WC suspendu jusqu\'à 2,20 m ; double vasque de 1,20 m et miroir sur le mur ouest, sèche-serviettes au-dessus du siège, armoire de 88 × 30 cm derrière la porte (20.12.2026). Pas de baignoire.'],
   u_bur: ['Parquet chêne', 'Peinture blanche', 'Fermacell peint en blanc', 'plan', 'Ancienne chambre nord, porte de 90 cm au bout du couloir. Dressing : armoires à portes coulissantes sur le mur nord (3,34 m) et le mur est (2,11 m), sur le mur en biais une armoire de 1,50 m puis un meuble bas de 1,25 m vers la fenêtre, commode de 1,54 m sous la fenêtre sud-ouest, commode-îlot de 1,20 × 0,60 m au milieu (20.12.2026).'],
   u_cor: ['Parquet chêne', 'Peinture blanche', 'Fermacell peint en blanc', 'plan', 'Couloir gardé comme aujourd\'hui (1,22 m de large) : il part de la pièce de vie à côté de l\'escalier et dessert par ses trois portes la chambre parentale au sud, la salle de bain au nord et le dressing au milieu du fond.'],
@@ -1423,8 +1695,8 @@ const INFO_PR = {
   hall: ['Parquet chêne', 'Peinture blanche', 'Plâtre lisse', 'plan', 'Couloir réduit : il commence à la porte de la chambre. Ouvert sur le pied de l\'escalier (le bout de mur de 52 cm est enlevé).'],
   studio: ['Parquet chêne', 'Peinture blanche', 'Plâtre lisse', 'plan', 'Ancienne chambre avec la porte sur le jardin : rangements bas, petit canapé, table d\'enfants, le sol laissé libre pour le tapis.'],
   bureau: ['Parquet chêne', 'Peinture blanche', 'Plâtre lisse', 'plan', 'Bureau (variante A du 05.11.2026) : plan de travail 2,00 × 0,80 m contre le mur est, la fenêtre sur le côté (pas de reflet sur l\'écran, pas de contre-jour en visio) ; bibliothèque haute en chêne sur le mur ouest ; fauteuil de lecture sous la fenêtre.'],
-  conv: ['Enduit de sol simple, teinte claire ; grès cérame sous le coin bien-être', 'Peinture blanche ; sauna en épicéa', 'Plâtre lisse', 'plan', 'Ancien garage, buanderie et moitié est du hall réunis (48 m²), baie vitrée à la place de la porte de garage. Au nord du sauna, 2,20 m de l\'ancien mur de refend restent jusqu\'à l\'angle du garage, avec un retour de 50 cm (pilier en L) : ils portent l\'appui du faîte de l\'étage et le bout de la poutre en béton du garage. Le poteau rond existant du garage reste, sous cette poutre (position à mesurer). Le long du mur du bureau, depuis l\'escalier : douche de 80 × 90 cm, sauna compact 2 places de 1,20 × 1,20 m (façade toute vitrée vers la pièce, modèle à confirmer), bain froid rond de 78 cm (tonneau Icetubs IceBarrel, 1,17 m de haut), son groupe de froid sous une marche ; la porte du jardin et le milieu de la pièce restent libres. Armoires de 2,75 m à la place du bar ; pas de canapé, une pièce à configurer librement : table basse et fauteuil (20.12.2026). Poêle du sauna supposé.'],
-  citerne: ['Chape', 'Peinture', 'Plâtre', 'plan', 'Ancien local de la citerne ; porte de 90 cm depuis la salle familiale, ouvrant dans l\'atelier. Établi sur le mur nord ; skis et vélos supposés (20.12.2026).'],
+  conv: ['Enduit de sol simple, teinte claire ; grès cérame sous le coin bien-être', 'Peinture blanche ; sauna en épicéa', 'Plâtre lisse', 'plan', 'Ancien garage, buanderie et moitié est du hall réunis (48 m²), baie vitrée à la place de la porte de garage. Au nord du sauna, 2,20 m de l\'ancien mur de refend restent jusqu\'à l\'angle du garage, avec un retour de 50 cm (pilier en L) : ils portent l\'appui du faîte de l\'étage et le bout de la poutre en béton du garage. Le poteau rond existant du garage reste, sous cette poutre (position à mesurer). Le long du mur du bureau, depuis l\'escalier : douche de 80 × 90 cm, sauna compact 2 places de 1,20 × 1,20 m (façade toute vitrée vers la pièce, modèle à confirmer), bain froid rond de 78 cm (tonneau Icetubs IceBarrel, 1,17 m de haut), son groupe de froid sous une marche ; la porte du jardin et le milieu de la pièce restent libres. Armoires de 2,75 m à la place du bar ; pas de canapé, une pièce à configurer librement : table basse, fauteuil, quatre grands poufs, projecteur au plafond et écran motorisé enroulé dans son caisson (20.12.2026). Poêle du sauna supposé.'],
+  citerne: ['Chape', 'Peinture', 'Plâtre', 'plan', 'Ancien local de la citerne ; porte de 90 cm depuis la salle familiale, ouvrant dans l\'atelier. Établi sur le mur nord ; râtelier à skis sur le mur en biais et deux vélos (20.12.2026).'],
 };
 const TAG = {seen: ['seen', 'vu'], plan: ['plan', 'plan'], guess: ['guess', 'supposé']};
 // per state: names, room sheets, the room the floor buttons open, the summary when no room is picked, chip order

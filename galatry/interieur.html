@@ -558,7 +558,11 @@ function wall(grp, x1, z1, x2, z2, t, y0, top, m, off = 0){
 // ---- level shells: floors, outer walls with their openings, partitions, doors
 let ROOMS, FLOOR, NO_RAD;
 const roomAt = (lvl, x, z) => ROOMS[lvl].find(r => inPoly(x, z, r.poly));
-const STAIR_HOLE = rect(835.5, 393, 1019, 668.5);   // kept inside the outline, or the triangulation drops the hole
+// kept inside the outline, or the triangulation drops the hole. 20.12.2026 (1964 sheet 32/11 and slab drawing 2-M-4, values from the
+// session that fixed the BIM stair): the upper flight reaches the floor at z 635 on the west half; today the slab covers the lower flight
+// from z 605.5 (the cupboard stands there), the project cuts it back to the glass guard (z 661.8)
+const stairHole = () => CUR === 'ex' ? [[835.5, 393], [1019, 393], [1019, 605.5], [929.2, 605.5], [929.2, 635], [835.5, 635]]
+                                     : [[835.5, 393], [1019, 393], [1019, 661.8], [929.2, 661.8], [929.2, 635], [835.5, 635]];
 // the corridor between the two upper bedrooms is in fact a 60 cm built-in wardrobe opening into the north bedroom ("armoire existante")
 G.up.walls = G.up.walls.filter(w => !(w[0] === 602 && w[1] === 726 && w[2] === 330)).concat([[602, 726, 602, 786]]);   // the W-C's walls come from the plan (corrected 08.11.2026: W-C z 385–488, corridor to the hall)
 // as seen on the photos and videos: the entrance is a fixed panel with three frosted slits plus a door with two; the kitchen window over
@@ -608,8 +612,8 @@ function buildLevel(lvl){
   const L = lvl === 'up' ? G.up : G.low, out = lvl === 'up' ? G.upper : G.lower, {fl, ceil} = LV[lvl], grp = LVK(lvl), base = MAT[VD[CUR].base[lvl]];
   // base floor over the whole storey, then each room's own floor on top
   if (lvl === 'up'){
-    block(grp, MAT.plaster, out, G.hs.UP_SB, -3, {holes: [STAIR_HOLE]});
-    block(grp, base, out, -3, -1, {holes: [STAIR_HOLE], bottom: false, sides: false, pick: 'up'});
+    block(grp, MAT.plaster, out, G.hs.UP_SB, -3, {holes: [stairHole()]});
+    block(grp, base, out, -3, -1, {holes: [stairHole()], bottom: false, sides: false, pick: 'up'});
   } else {
     block(grp, base, out, fl - 12, fl - 1, {pick: 'low'});
   }
@@ -623,7 +627,7 @@ function buildLevel(lvl){
       [clipZ(rm.poly, ZR, true), clipZ(rm.poly, ZR, false)].filter(q => q.length > 2 && Math.abs(area(q)) > 10).forEach(q => block('upCeil', MAT.cedarX, q, (x, z) => ceil(x, z) - .4, (x, z) => ceil(x, z) - .2, {top: false, sides: false})); });
   }
   else if (CUR === 'ex') ['buand', 'garage'].forEach(k => { const r = ROOMS.low.find(q => q.k === k); block('lowCeil', MAT.boards, r.poly, G.hs.LOW_CEIL - 2, G.hs.LOW_CEIL - 1, {top: false, sides: false}); });
-  else block('lowCeil', MAT.plaster, out, G.hs.LOW_CEIL - 1, G.hs.LOW_CEIL, {holes: [STAIR_HOLE], top: false, sides: false});   // the slab's stairwell, as upstairs
+  else block('lowCeil', MAT.plaster, out, G.hs.LOW_CEIL - 1, G.hs.LOW_CEIL, {holes: [stairHole()], top: false, sides: false});   // the slab's stairwell, as upstairs
   // outer walls: white plaster inside, render outside; openings get sill, lintel, frame, glass and a radiator below
   const sgn = area(out) > 0 ? 1 : -1;
   const roofW = lvl === 'up' ? G.windows.filter(w => w[5] === 'roof') : [];
@@ -666,7 +670,7 @@ function buildLevel(lvl){
   // the stair's middle wall downstairs (x 929.2) is the plan's one line: under the landing it stops at the landing's soffit (−1.56), along the
   // lower flight the stair's own muret stands in for it, so it runs to the ceiling only past the flight's foot; else it splits the landing
   // (the project takes out the 52 cm past the flight's foot, 03.11.2026: its wall ends at z 655)
-  const SX = 929.2, SL = 483, ST = 668.5;   // the stair's middle wall and its landing / top edges (1964 plans, as STAIR below)
+  const SX = 929.2, SL = 473, ST = 662;   // the stair's middle wall, the landing's edge and the lower flight's foot (1964 sheet 32/11, as STAIR below)
   const stairW = w => lvl === 'low' && Math.abs(w[0] - SX) < 1 && Math.abs(w[2] - SX) < 1 && Math.min(w[1], w[3]) < SL + 5;
   L.walls.forEach(w => {
     if (stairW(w)){ wall(grp, SX, Math.min(w[1], w[3]), SX, SL, 10, fl, G.hs.LANDING - 30, MAT.plaster); if (Math.max(w[1], w[3]) > ST + 5) wall(grp, SX, ST, SX, Math.max(w[1], w[3]), 10, fl, ceil, MAT.plaster); }
@@ -1270,19 +1274,19 @@ VARS.forEach(v => { useVariant(v); buildLevel('up'); buildLevel('low'); hallFixt
 const segN = {up: SEG.up.length, low: SEG.low.length};   // what follows is shared by both states
 
 // ---- the stair: dog-leg, upper flight runs north to a landing (−1.26), the second comes back south to the lower hall (−2.73): 1964 plans
-// (house.py LANDING / LOW_F), the stairwell x 835.5–1019, z 393–668.5, the middle wall on x 929.2 (10.11.2026)
-const STAIR = {x0: 835.5, xm: 929.2, x1: 1019, zL: 483, zT: 668.5};
+// (house.py LANDING / LOW_F), the stairwell x 835.5–1019, the middle wall on x 929.2 (10.11.2026). 20.12.2026, 1964 sheet 32/11: landing
+// z 393–473; upper flight 6 treads of 27 and 7 risers of 18, it reaches the floor at z 635 (the floor's edge, 20 cm, is the last step);
+// lower flight 7 treads of 27 and 8 risers of 18.4, foot at z 662; muret between the flights up to z 661.8, flat at +88 past z 635
+const STAIR = {x0: 835.5, xm: 929.2, x1: 1019, zL: 473, zT: 635, zB: 662};
 (() => {
-  const {x0, xm, x1, zL, zT} = STAIR, LD = G.hs.LANDING, LF = G.hs.LOW_F, tr = (zT - zL) / 7, ru = -LD / 8, rl = (LD - LF) / 8;
-  for (let k = 1; k <= 7; k++){
-    block('stair', MAT.stone, rect(x0 + 5, zT - tr * k, xm - 5, zT - tr * (k - 1)), -ru * k - 28, -ru * k, {pick: 'up'});
-    block('stair', MAT.stone, rect(xm + 5, zL + tr * (k - 1), x1 - 10, zL + tr * k), LD - rl * k - 28, LD - rl * k, {pick: 'low'});
-  }
+  const {x0, xm, x1, zL, zT, zB} = STAIR, LD = G.hs.LANDING, LF = G.hs.LOW_F, tu = (zT - zL) / 6, tl = (zB - zL) / 7, ru = -LD / 7, rl = (LD - LF) / 8;
+  for (let k = 1; k <= 6; k++) block('stair', MAT.stone, rect(x0 + 5, zT - tu * k, xm - 5, zT - tu * (k - 1)), -ru * k - 28, -ru * k, {pick: 'up'});
+  for (let k = 1; k <= 7; k++) block('stair', MAT.stone, rect(xm + 5, zL + tl * (k - 1), x1 - 10, zL + tl * k), LD - rl * k - 28, LD - rl * k, {pick: 'low'});
   block('stair', MAT.stone, rect(x0 + 5, 397, x1 - 10, zL), LD - 30, LD, {pick: 'up'});
-  const pitch = (x, z) => 88 + LD * (zT - z) / (zT - zL);   // 88 cm above the upper flight
-  block('stair', MAT.plaster, rect(xm - 5, zL, xm + 5, zT), LF, pitch); block('stair', MAT.wood, rect(xm - 8, zL, xm + 8, zT), pitch, (x, z) => pitch(x, z) + 5);
+  const pitch = (x, z) => z < zT ? 88 + LD * (zT - z) / (zT - zL) : 88;   // 88 cm above the upper flight, flat past its top
+  block('stair', MAT.plaster, rect(xm - 5, zL, xm + 5, 661.8), LF, pitch); block('stair', MAT.wood, rect(xm - 8, zL, xm + 8, 661.8), pitch, (x, z) => pitch(x, z) + 5);
   rod('stair', MAT.wood, [x0 + 9, 90, zT], [x0 + 9, LD + 90, zL], 2.2); rod('stair', MAT.wood, [x0 + 9, LD + 90, zL], [x0 + 9, LD + 90, 400], 2.2);
-  rod('stair', MAT.wood, [x1 - 14, LD + 90, zL], [x1 - 14, LF + 90, zT], 2.2); rod('stair', MAT.wood, [xm + 9, LD + 90, zL], [xm + 9, LF + 90, zT], 2.2);
+  rod('stair', MAT.wood, [x1 - 14, LD + 90, zL], [x1 - 14, LF + 90, zB], 2.2); rod('stair', MAT.wood, [xm + 9, LD + 90, zL], [xm + 9, LF + 90, zB], 2.2);
 })();
 
 // ---- outside: terrace, roof, ground falling toward the lake, the view
@@ -1386,12 +1390,12 @@ const label = r => TXT[CUR].name[r.k] || r.fr;
 
 // ---- walking
 const S = {x: 1000, z: 950, lvl: 'up', onStair: false, yaw: 0, pitch: -.05};
-const inStair = (x, z) => x > STAIR.x0 && x < STAIR.x1 && z > 393 && z < STAIR.zT;
+const inStair = (x, z) => x > STAIR.x0 && x < STAIR.x1 && z > 393 && z < (x < STAIR.xm ? STAIR.zT : STAIR.zB);
 function stairY(x, z){
   const LD = G.hs.LANDING, LF = G.hs.LOW_F;
   if (z < STAIR.zL) return LD;
   if (x < STAIR.xm) return LD * (STAIR.zT - z) / (STAIR.zT - STAIR.zL);
-  return LD + (LF - LD) * (z - STAIR.zL) / (STAIR.zT - STAIR.zL);
+  return LD + (LF - LD) * (z - STAIR.zL) / (STAIR.zB - STAIR.zL);
 }
 const STAIR_SEG = [[835.5, 393, 835.5, 668.5], [1019, 393, 1019, 713.6], [929.2, 483, 929.2, 668.5], [835.5, 393, 1019, 393]];
 const R = 21;

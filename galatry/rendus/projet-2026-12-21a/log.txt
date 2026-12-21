@@ -1,0 +1,252 @@
+BlenderMCP addon registered
+01:30:08 | INFO: Data are loaded, start creating Blender stuff
+01:30:08 | INFO: Blender create Mesh node 0
+01:30:08 | INFO: Blender create Mesh node 1
+01:30:08 | INFO: Blender create Mesh node 2
+01:30:08 | INFO: Blender create Mesh node 3
+01:30:08 | INFO: Blender create Mesh node 4
+01:30:08 | INFO: Blender create Mesh node 5
+01:30:08 | INFO: Blender create Mesh node 6
+01:30:08 | INFO: Blender create Mesh node 7
+01:30:08 | INFO: Blender create Mesh node 8
+01:30:08 | INFO: Blender create Mesh node 9
+01:30:08 | INFO: Blender create Mesh node 10
+01:30:08 | INFO: Blender create Mesh node 11
+01:30:08 | INFO: Blender create Mesh node 12
+01:30:08 | INFO: Blender create Mesh node 13
+01:30:08 | INFO: Blender create Mesh node 14
+01:30:08 | INFO: Blender create Mesh node 15
+01:30:08 | INFO: Blender create Mesh node 16
+01:30:08 | INFO: Blender create Mesh node 17
+01:30:08 | INFO: Blender create Mesh node 18
+01:30:08 | INFO: Blender create Mesh node 19
+01:30:08 | INFO: Blender create Mesh node 20
+01:30:08 | INFO: Blender create Mesh node 21
+01:30:08 | INFO: Blender create Mesh node 22
+01:30:08 | INFO: Blender create Mesh node 23
+01:30:08 | INFO: Blender create Mesh node 24
+01:30:08 | INFO: Blender create Mesh node 25
+01:30:08 | INFO: Blender create Mesh node 26
+01:30:08 | INFO: Blender create Mesh node 27
+01:30:08 | INFO: Blender create Mesh node 28
+01:30:08 | INFO: Blender create Mesh node 29
+01:30:08 | INFO: Blender create Mesh node 30
+01:30:08 | INFO: Blender create Mesh node 31
+01:30:08 | INFO: Blender create Mesh node 32
+01:30:08 | INFO: Blender create Mesh node 33
+01:30:08 | INFO: Blender create Mesh node 34
+01:30:08 | INFO: Blender create Mesh node 35
+01:30:08 | INFO: Blender create Mesh node 36
+01:30:08 | INFO: Blender create Mesh node 37
+01:30:08 | INFO: Blender create Mesh node 38
+01:30:08 | INFO: Blender create Mesh node 39
+01:30:08 | INFO: Blender create Mesh node 40
+01:30:08 | INFO: Blender create Mesh node 41
+01:30:08 | INFO: Blender create Mesh node 42
+01:30:08 | INFO: Blender create Mesh node 43
+01:30:08 | INFO: Blender create Mesh node 44
+01:30:08 | INFO: Blender create Mesh node 45
+01:30:08 | INFO: Blender create Mesh node 46
+01:30:08 | INFO: Blender create Mesh node 47
+01:30:08 | INFO: Blender create Mesh node 48
+01:30:08 | INFO: Blender create Mesh node 49
+01:30:08 | INFO: Blender create Mesh node 50
+01:30:08 | INFO: Blender create Mesh node 51
+01:30:08 | INFO: Blender create Mesh node 52
+01:30:08 | INFO: Blender create Mesh node 53
+01:30:08 | INFO: Blender create Mesh node 54
+01:30:08 | INFO: Blender create Mesh node 55
+01:30:08 | INFO: Blender create Mesh node 56
+01:30:08 | INFO: Blender create Mesh node 57
+01:30:08 | INFO: Blender create Mesh node 58
+01:30:08 | INFO: Blender create Mesh node 59
+01:30:08 | INFO: Blender create Mesh node 60
+01:30:08 | INFO: Blender create Mesh node 61
+01:30:08 | INFO: Blender create Mesh node 62
+01:30:08 | INFO: Blender create Mesh node 63
+01:30:08 | INFO: Blender create Mesh node 64
+01:30:08 | INFO: Blender create Mesh node 65
+01:30:08 | INFO: Blender create Mesh node 66
+01:30:08 | INFO: Blender create Mesh node 67
+01:30:08 | INFO: Blender create Mesh node 68
+01:30:08 | INFO: Blender create Mesh node 69
+01:30:08 | INFO: Blender create Mesh node 70
+01:30:08 | INFO: Blender create Mesh node 71
+01:30:08 | INFO: Blender create Mesh node 72
+01:30:08 | INFO: Blender create Mesh node 73
+01:30:08 | INFO: Blender create Mesh node 74
+01:30:08 | INFO: Blender create Mesh node 75
+01:30:08 | INFO: Blender create Mesh node 76
+01:30:08 | INFO: Blender create Mesh node 77
+01:30:08 | INFO: Blender create Mesh node 78
+01:30:08 | INFO: Blender create Mesh node 79
+01:30:08 | INFO: Blender create Mesh node 80
+01:30:08 | INFO: Blender create Mesh node 81
+01:30:08 | INFO: Blender create Mesh node 82
+01:30:08 | INFO: Blender create Mesh node 83
+01:30:08 | INFO: Blender create Mesh node 84
+01:30:08 | INFO: Blender create Mesh node 85
+01:30:08 | INFO: Blender create Mesh node 86
+01:30:08 | INFO: Blender create Mesh node 87
+01:30:08 | INFO: Blender create Mesh node 88
+01:30:08 | INFO: Blender create Mesh node 89
+01:30:08 | INFO: Blender create Mesh node 90
+01:30:08 | INFO: Blender create Mesh node 91
+01:30:08 | INFO: Blender create Mesh node 92
+01:30:08 | INFO: Blender create Mesh node 93
+01:30:08 | INFO: Blender create Mesh node 94
+01:30:08 | INFO: Blender create Mesh node 95
+01:30:08 | INFO: Blender create Mesh node 96
+01:30:08 | INFO: Blender create Mesh node 97
+01:30:08 | INFO: Blender create Mesh node 98
+01:30:08 | INFO: Blender create Mesh node 99
+01:30:08 | INFO: Blender create Mesh node 100
+01:30:08 | INFO: Blender create Mesh node 101
+01:30:08 | INFO: Blender create Mesh node 102
+01:30:08 | INFO: Blender create Mesh node 103
+01:30:08 | INFO: Blender create Mesh node 104
+01:30:08 | INFO: Blender create Mesh node 105
+01:30:08 | INFO: Blender create Mesh node 106
+01:30:08 | INFO: Blender create Mesh node 107
+01:30:08 | INFO: Blender create Mesh node 108
+01:30:08 | INFO: Blender create Mesh node 109
+01:30:08 | INFO: Blender create Mesh node 110
+01:30:08 | INFO: Blender create Mesh node 111
+01:30:08 | INFO: Blender create Mesh node 112
+01:30:08 | INFO: Blender create Mesh node 113
+01:30:08 | INFO: Blender create Mesh node 114
+01:30:08 | INFO: Blender create Mesh node 115
+01:30:08 | INFO: Blender create Mesh node 116
+01:30:08 | INFO: Blender create Mesh node 117
+01:30:08 | INFO: Blender create Mesh node 118
+01:30:08 | INFO: Blender create Mesh node 119
+01:30:08 | INFO: Blender create Mesh node 120
+01:30:08 | INFO: Blender create Mesh node 121
+01:30:08 | INFO: Blender create Mesh node 122
+01:30:08 | INFO: Blender create Mesh node 123
+01:30:08 | INFO: Blender create Mesh node 124
+01:30:08 | INFO: Blender create Mesh node 125
+01:30:08 | INFO: Blender create Mesh node 126
+01:30:08 | INFO: Blender create Mesh node 127
+01:30:08 | INFO: Blender create Mesh node 128
+01:30:08 | INFO: Blender create Mesh node 129
+01:30:08 | INFO: Blender create Mesh node 130
+01:30:08 | INFO: Blender create Mesh node 131
+01:30:08 | INFO: Blender create Mesh node 132
+01:30:08 | INFO: Blender create Mesh node 133
+01:30:08 | INFO: Blender create Mesh node 134
+01:30:08 | INFO: Blender create Mesh node 135
+01:30:08 | INFO: Blender create Mesh node 136
+01:30:08 | INFO: Blender create Mesh node 137
+01:30:08 | INFO: glTF import finished in 0.19s
+/Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-interior/blender/render_gallery.py:98: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  unlit = ms[0].use_nodes and node(ms[0], 'BSDF_PRINCIPLED') is None and node(ms[0], 'EMISSION') is not None
+hidden outside objects ['Mesh_134', 'Mesh_135']
+oak floor faces Mesh_1 20
+oak floor faces Mesh_22 408
+oak floor faces Mesh_63 46
+oak floor faces Mesh_76 10
+/Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-interior/blender/render_gallery.py:337: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m.users or not m.use_nodes: continue
+/Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-interior/blender/render_gallery.py:80: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  def bsdf_of(m): return node(m, 'BSDF_PRINCIPLED') if m and m.use_nodes else None
+/Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-interior/blender/render_gallery.py:141: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True; s.m = m; s.t = m.node_tree; s.t.nodes.clear()
+MATERIALS [('G_oakFloor', 'oak floor'), ('asphalt', 'kept (page texture)'), ('bike_sage', 'kept (fallback)'), ('bike_terracotta', 'pottery'), ('black', 'black steel'), ('blackGlass', 'black glass'), ('carcass', 'matt lacquer'), ('cedar', 'kept (page texture)'), ('chrome', 'chrome'), ('coat', 'kept (page texture)'), ('concrete', 'raw concrete'), ('dark', 'dark'), ('doorW', 'white lacquer'), ('enamelIn', 'ceramic'), ('fabric', 'chenille'), ('fabricDk', 'chenille'), ('facade', 'kept (page texture)'), ('felt_cocoon', 'wool rug / felt'), ('flame', 'flame'), ('flame_core', 'flame'), ('front', 'white lacquer (page grooves)'), ('frosted', 'frosted glass'), ('glass', 'glass'), ('glass_fire', 'glass'), ('grass', 'grass (below)'), ('greige', 'matt lacquer'), ('lamp', 'lamp'), ('lampshade_linen', 'lamp'), ('led', 'LED'), ('linen', 'linen'), ('linen_curtain', 'linen curtain'), ('marble_black', 'black marble'), ('mirror', 'mirror'), ('oak', 'oak veneer'), ('oakFront', 'oak veneer'), ('plant_leaf', 'leaves'), ('plaster', 'lime plaster'), ('plaster_lime_brown', 'brown lime plaster'), ('plaster_taupe', 'brown lime plaster'), ('porc', 'porcelain tiles (page texture)'), ('porcExt', 'porcelain tiles (page texture)'), ('porcL', 'porcelain tiles (page texture)'), ('porcW', 'porcelain tiles (page texture)'), ('porcelain', 'ceramic'), ('pouf_blue', 'chenille'), ('pouf_ecru', 'chenille'), ('pouf_oatmeal', 'chenille'), ('pouf_ochre', 'chenille'), ('pouf_sage', 'chenille'), ('pouf_terracotta', 'chenille'), ('quartz', 'quartzite'), ('rack', 'kept (page texture)'), ('rubber', 'kept (fallback)'), ('rug_blue', 'wool rug / felt'), ('rug_ecru', 'wool rug / felt'), ('rug_entrance', 'wool rug / felt'), ('rug_jute', 'jute rug'), ('rug_ochre', 'wool rug / felt'), ('sauna', 'sauna wood'), ('shadow_gap', 'dark'), ('shell_white', 'satin shell'), ('shingle', 'kept (page texture)'), ('ski_blue', 'kept (fallback)'), ('ski_ochre', 'kept (fallback)'), ('ski_terracotta', 'pottery'), ('slate', 'kept (fallback)'), ('steel', 'brushed steel'), ('stone', 'stone (page texture)'), ('stone_bed', 'kept (fallback)'), ('terracotta', 'pottery'), ('walnut', 'walnut'), ('water', 'water'), ('white', 'white lacquer'), ('wood', 'wood'), ('woodDark', 'walnut'), ('wood_stem', 'wood')]
+bevelled objects 45
+window panes 30 portals 17
+/Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-interior/blender/render_gallery.py:562: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new('W'); sc.world = world; world.use_nodes = True; wt = world.node_tree; wt.nodes.clear()
+meadow sun at u 0.466 median 0.136
+scene ready in 1 s
+00:04.206  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_vie.exr'
+METER pr_vie key 0.0999 EV 1.59 cast (1.18 0.97 0.80)
+01:47.988  render           | Saved: 'rendus/projet-2026-12-21a/vie.jpg'
+RENDERED pr_vie 1800x1200 160 spp EV 1.59 in 105 s
+camera pr_entree moved 120 cm (step back / clearance)
+01:49.360  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_entree.exr'
+METER pr_entree key 0.0462 EV 2.70 cast (1.17 0.97 0.77)
+04:05.734  render           | Saved: 'rendus/projet-2026-12-21a/entree.jpg'
+RENDERED pr_entree 1800x1200 160 spp EV 2.70 in 138 s
+04:06.945  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_cuisine.exr'
+METER pr_cuisine key 0.0519 EV 2.53 cast (1.15 0.98 0.77)
+06:30.145  render           | Saved: 'rendus/projet-2026-12-21a/cuisine.jpg'
+RENDERED pr_cuisine 1800x1200 160 spp EV 2.53 in 144 s
+06:31.359  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_sam.exr'
+METER pr_sam key 0.0906 EV 1.73 cast (1.27 0.95 0.70)
+08:27.356  render           | Saved: 'rendus/projet-2026-12-21a/sam.jpg'
+RENDERED pr_sam 1800x1200 160 spp EV 1.73 in 117 s
+camera pr_escalier moved 120 cm (step back / clearance)
+08:28.975  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_escalier.exr'
+METER pr_escalier key 0.0446 EV 2.75 cast (1.20 0.97 0.72)
+11:02.967  render           | Saved: 'rendus/projet-2026-12-21a/escalier.jpg'
+RENDERED pr_escalier 1800x1200 160 spp EV 2.75 in 156 s
+camera pr_couloir_wc moved 15 cm (step back / clearance)
+11:04.384  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_couloir_wc.exr'
+METER pr_couloir_wc key 0.0125 EV 4.58 cast (1.25 0.96 0.67)
+13:36.774  render           | Saved: 'rendus/projet-2026-12-21a/couloir_wc.jpg'
+RENDERED pr_couloir_wc 1800x1200 160 spp EV 4.58 in 154 s
+camera pr_chambre moved 37 cm (step back / clearance)
+13:38.077  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_chambre.exr'
+METER pr_chambre key 0.0049 EV 4.70 cast (1.45 0.91 0.58)
+15:19.071  render           | Saved: 'rendus/projet-2026-12-21a/chambre.jpg'
+RENDERED pr_chambre 1800x1200 160 spp EV 4.70 in 102 s
+camera pr_bain moved 33 cm (step back / clearance)
+15:20.326  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_bain.exr'
+METER pr_bain key 0.0403 EV 2.90 cast (1.23 0.97 0.59)
+17:58.797  render           | Saved: 'rendus/projet-2026-12-21a/bain.jpg'
+RENDERED pr_bain 1800x1200 160 spp EV 2.90 in 160 s
+camera pr_dressing moved 21 cm (step back / clearance)
+18:00.133  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_dressing.exr'
+METER pr_dressing key 0.0992 EV 1.60 cast (1.34 0.94 0.57)
+20:25.239  render           | Saved: 'rendus/projet-2026-12-21a/dressing.jpg'
+RENDERED pr_dressing 1800x1200 160 spp EV 1.60 in 146 s
+20:26.554  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_famille.exr'
+METER pr_famille key 0.0817 EV 1.88 cast (1.16 0.98 0.76)
+22:43.014  render           | Saved: 'rendus/projet-2026-12-21a/famille.jpg'
+RENDERED pr_famille 1800x1200 160 spp EV 1.88 in 138 s
+camera pr_spa moved 39 cm (step back / clearance)
+22:44.307  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_spa.exr'
+METER pr_spa key 0.0882 EV 1.77 cast (1.18 0.97 0.76)
+25:07.062  render           | Saved: 'rendus/projet-2026-12-21a/spa.jpg'
+RENDERED pr_spa 1800x1200 160 spp EV 1.77 in 144 s
+camera pr_bain_enfants moved 18 cm (step back / clearance)
+25:08.556  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_bain_enfants.exr'
+METER pr_bain_enfants key 0.0079 EV 4.70 cast (1.26 0.96 0.62)
+27:32.094  render           | Saved: 'rendus/projet-2026-12-21a/bain_enfants.jpg'
+RENDERED pr_bain_enfants 1800x1200 160 spp EV 4.70 in 145 s
+camera pr_chambre_bas moved 44 cm (step back / clearance)
+27:33.215  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_chambre_bas.exr'
+METER pr_chambre_bas key 0.0512 EV 2.55 cast (1.28 0.95 0.64)
+29:46.364  render           | Saved: 'rendus/projet-2026-12-21a/chambre_bas.jpg'
+RENDERED pr_chambre_bas 1800x1200 160 spp EV 2.55 in 134 s
+camera pr_jeux moved 23 cm (step back / clearance)
+29:47.801  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_jeux.exr'
+METER pr_jeux key 0.0793 EV 1.92 cast (1.17 0.98 0.73)
+31:55.074  render           | Saved: 'rendus/projet-2026-12-21a/jeux.jpg'
+RENDERED pr_jeux 1800x1200 160 spp EV 1.92 in 129 s
+camera pr_jeux_est moved 4 cm (step back / clearance)
+31:56.188  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_jeux_est.exr'
+METER pr_jeux_est key 0.0361 EV 3.05 cast (1.26 0.95 0.72)
+34:09.223  render           | Saved: 'rendus/projet-2026-12-21a/jeux_est.jpg'
+RENDERED pr_jeux_est 1800x1200 160 spp EV 3.05 in 134 s
+camera pr_degagement moved 9 cm (step back / clearance)
+34:10.459  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_degagement.exr'
+METER pr_degagement key 0.0241 EV 3.64 cast (1.33 0.94 0.59)
+36:55.741  render           | Saved: 'rendus/projet-2026-12-21a/degagement.jpg'
+RENDERED pr_degagement 1800x1200 160 spp EV 3.64 in 167 s
+camera pr_passage moved 120 cm (step back / clearance)
+36:56.996  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_passage.exr'
+METER pr_passage key 0.0863 EV 1.80 cast (1.14 0.98 0.78)
+39:34.606  render           | Saved: 'rendus/projet-2026-12-21a/passage.jpg'
+RENDERED pr_passage 1800x1200 160 spp EV 1.80 in 159 s
+camera pr_atelier moved 32 cm (step back / clearance)
+39:35.998  render           | Saved: 'rendus/projet-2026-12-21a/_meter_pr_atelier.exr'
+METER pr_atelier key 0.0069 EV 4.70 cast (1.16 0.98 0.72)
+41:35.976  render           | Saved: 'rendus/projet-2026-12-21a/atelier.jpg'
+RENDERED pr_atelier 1800x1200 160 spp EV 4.70 in 121 s
+TOTAL 2494 s
+BlenderMCP addon unregistered
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:49:19)
+
+Blender quit

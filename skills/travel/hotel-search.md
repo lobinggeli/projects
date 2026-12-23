@@ -19,6 +19,14 @@ Always include for each hotel: nearest metro/subway station, subway lines, dista
 
 ---
 
+## Inside a city page (City Explorer)
+
+When the search is for a trip that has a City Explorer page (travel/city-minisite), run it with the script so the
+results land on the page: `python3 city_explorer.py hotels <slug> --area "<area,neighbours>" --checkin … --checkout …
+--budget …`, then save the Booking.com result pages from Chrome into `data/booking/` and run it again. It applies this
+framework (Time Out first, Booking price for the dates, Google rating) and cross-checks the three on one Google place
+per hotel. See travel/city-minisite/FORMAT.md, « Hôtels » and step 4b.
+
 ## Core Principle
 
 **Time Out first.** Time Out editors live in the cities they cover and write opinionated, updated shortlists of the best hotels. Always start there to anchor the search, then cross-reference pricing and reviews on booking platforms.

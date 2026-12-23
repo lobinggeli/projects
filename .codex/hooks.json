@@ -1,0 +1,41 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Artifact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-project/artifact/archi_hook.py pre",
+            "timeout": 120,
+            "statusMessage": "Galatry : plans d’architecte à jour ?"
+          },
+          {
+            "type": "command",
+            "command": "/Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-project/.venv/bin/python /Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-project/rules_check.py --hook",
+            "timeout": 60,
+            "statusMessage": "Galatry : contrôle des règles"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Artifact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-project/artifact/public_sync.py",
+            "timeout": 120,
+            "statusMessage": "Galatry : mise à jour de la page publique GitHub"
+          },
+          {
+            "type": "command",
+            "command": "python3 /Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-project/artifact/archi_hook.py post",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+[mcp_servers.blender]
+command = "/Users/loicbinggeli/.local/bin/uvx"
+args = [
+    "--python",
+    "3.11",
+    "mcp-for-blender",
+]
+
+[mcp_servers.blender.env]
+DISABLE_TELEMETRY = "true"
+UV_PYTHON_PREFERENCE = "only-managed"

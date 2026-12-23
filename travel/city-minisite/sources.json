@@ -1,0 +1,178 @@
+{
+ "_doc": "Source registry for City explorer. 'more' = the « Pour aller plus loin » block shown at the end of the outings section (sources to check on the spot); {x} placeholders come from the city entry. 'cities' = per-city settings: copy one into trip.json with `city_explorer.py new`, then `probe` checks every URL. Add a city here once its settings are confirmed, so the next trip starts from them. Collected automatically: Time Out, RA, artguide, ArtRabbit, GalleriesNow, Secret, local WordPress lists ('wp': true), DICE, Luma. Added 12.11.2026 after « est-ce qu'il existe d'autres sources que Time Out pour les pop-ups et l'art ? ».",
+ "more": [
+  {
+   "group": "Expos et galeries",
+   "items": [
+    {
+     "name": "Artforum artguide",
+     "url": "https://artguide.artforum.com/",
+     "what": "Galeries, musées, foires et biennales dans plus de 800 villes. Filtres « on view now » et « closing soon »."
+    },
+    {
+     "name": "ArtRabbit",
+     "url": "https://www.artrabbit.com/all-listings/{artrabbit}/tonight",
+     "need": "artrabbit",
+     "what": "Annonces ouvertes à tous, donc petits lieux, expos éphémères et vernissages. Filtre « tonight »."
+    },
+    {
+     "name": "GalleriesNow",
+     "url": "https://www.galleriesnow.net/exhibitions/{galleriesnow}",
+     "need": "galleriesnow",
+     "what": "Les grandes galeries, avec la newsletter « Weekender »."
+    }
+   ]
+  },
+  {
+   "group": "Pop-ups et sorties",
+   "items": [
+    {
+     "name": "{secret_name}",
+     "url": "{secret}",
+     "need": "secret",
+     "what": "Pop-ups, ouvertures et bons plans de la semaine. Une partie pousse les billets Fever : trier."
+    },
+    {
+     "name": "Fever",
+     "url": "https://feverup.com/en/{fever}",
+     "need": "fever",
+     "what": "Billetterie d'expériences et de pop-ups. Beaucoup de commercial."
+    },
+    {
+     "name": "Time Out, cette semaine",
+     "url": "{timeout_week}",
+     "need": "timeout_week",
+     "what": "La liste « à faire » de la semaine, publiée le jeudi."
+    }
+   ]
+  },
+  {
+   "group": "Soirées",
+   "items": [
+    {
+     "name": "Resident Advisor",
+     "url": "https://ra.co/events/{ra_url}",
+     "need": "ra_url",
+     "what": "Musique électronique et clubs, classés par nombre de « going »."
+    },
+    {
+     "name": "DICE",
+     "url": "{dice}",
+     "need": "dice",
+     "what": "Concerts et clubs, une sélection plus resserrée que RA."
+    },
+    {
+     "name": "Luma",
+     "url": "https://luma.com/{luma}",
+     "need": "luma",
+     "what": "Événements de communautés : culture, design, tech."
+    }
+   ]
+  },
+  {
+   "group": "Food et mode",
+   "items": [
+    {
+     "name": "Eater",
+     "url": "{eater}",
+     "need": "eater",
+     "what": "Ouvertures de restos et pop-ups food."
+    },
+    {
+     "name": "The Infatuation",
+     "url": "https://www.theinfatuation.com/{infatuation}",
+     "need": "infatuation",
+     "what": "Guides de restos par quartier."
+    },
+    {
+     "name": "Hypebeast et Highsnobiety",
+     "url": "https://hypebeast.com/tags/pop-up",
+     "what": "Pop-ups de marques et sorties de collections."
+    }
+   ]
+  }
+ ],
+ "cities": {
+  "new-york": {
+   "name": "New York",
+   "country": "us",
+   "tz": "America/New_York",
+   "timeout": "https://www.timeout.com/newyork",
+   "ra_area": 8,
+   "ra_url": "us/newyork",
+   "artrabbit": "united-states/new-york",
+   "galleriesnow": "New-York",
+   "galleriesnow_city": "New York",
+   "secret": "https://secretnyc.co",
+   "secret_name": "Secret NYC",
+   "fever": "new-york",
+   "dice": "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59",
+   "luma": "nyc",
+   "eater": "https://ny.eater.com/",
+   "infatuation": "new-york",
+   "local": [
+    {
+     "name": "The Skint",
+     "url": "https://theskint.com/",
+     "what": "Sorties gratuites ou pas chères, une liste par jour.",
+     "wp": true
+    },
+    {
+     "name": "Nonsense NYC",
+     "url": "https://www.nonsensenyc.com/",
+     "what": "Newsletter art, fêtes et événements underground, par e-mail seulement : regarder dans Gmail si tu y es abonné."
+    }
+   ],
+   "_checked": "2026-11-12",
+   "artguide": "new-york"
+  },
+  "washington-dc": {
+   "name": "Washington",
+   "country": "us",
+   "tz": "America/New_York",
+   "timeout": "https://www.timeout.com/washington-dc",
+   "ra_area": 22,
+   "ra_url": "us/washingtondc",
+   "artguide": "washington-dc",
+   "infatuation": "washington-dc",
+   "local": [
+    {
+     "name": "Washington.org, ce mois-ci",
+     "url": "https://washington.org/",
+     "what": "La liste « things to do this month » de l'office du tourisme, avec dates et lieux."
+    }
+   ],
+   "_note": "Per the DC page session (12.11.2026): ArtRabbit has no DC listings, GalleriesNow does not cover DC. Time Out DC is thin: restaurants, bars, brunch, Italian, dance clubs and museums lists are current; burgers (2017) and rooftops (2016) are old; no Christmas list. Overpass: overpass-api.de answered, one layer per query with retries.",
+   "_checked": "2026-11-12"
+  },
+  "barcelona": {
+   "name": "Barcelona",
+   "country": "es",
+   "tz": "Europe/Madrid",
+   "timeout": "https://spain.timeout.com/barcelona",
+   "timeout_site": "https://spain.timeout.com",
+   "timeout_note": "403 to curl since 2026: read the lists in Chrome with template/timeout_sl_extract.js → data/timeout_chrome.txt",
+   "ra_area": 20,
+   "ra_url": "es/barcelona",
+   "artrabbit": "spain/barcelona",
+   "galleriesnow": "barcelona",
+   "galleriesnow_city": "Barcelona",
+   "artguide": "barcelona",
+   "secret": "https://barcelonasecreta.com",
+   "secret_name": "Barcelona Secreta",
+   "fever": "barcelona",
+   "dice": "https://dice.fm/browse/barcelona",
+   "luma": "barcelona",
+   "infatuation": "barcelona",
+   "infatuation_guides": [
+    "https://www.theinfatuation.com/barcelona/guides/best-new-barcelona-restaurants-hit-list",
+    "https://www.theinfatuation.com/barcelona/guides/best-restaurants-eixample",
+    "https://www.theinfatuation.com/barcelona/guides/best-bars-barcelona",
+    "https://www.theinfatuation.com/barcelona/guides/best-tapas-spots-barcelona",
+    "https://www.theinfatuation.com/barcelona/guides/best-wine-bars-barcelona",
+    "https://www.theinfatuation.com/barcelona/guides/iconic-barcelona-food"
+   ],
+   "_checked": "2026-12-18"
+  }
+ }
+}

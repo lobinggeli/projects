@@ -1,0 +1,36 @@
+{
+  "title": "Example: 3.0 m opening in the interior bearing wall (refend) of a 1960s house",
+  "note": "Generic example. All dimensions, the masonry strength and the soil value are illustrative, not data from a real house.",
+  "site": {"altitude_m": 450, "h0_offset_m": 0, "Ce": 1.0, "Ct": 1.0},
+  "opening": {"clear_span_m": 3.0, "bearing_m": 0.2},
+  "above": [
+    {"kind": "slab", "name": "RC floor slab above (16 cm), continuous over the wall",
+     "layers": [
+       {"material": "reinforced_concrete", "thickness_m": 0.16},
+       {"material": "cement_screed", "thickness_m": 0.05},
+       {"material": "ceramic_tiles", "thickness_m": 0.01},
+       {"material": "gypsum_plaster", "thickness_m": 0.015}],
+     "partitions_kNm2": 0.8,
+     "use": "A1", "spans_m": [4.2, 3.8], "distribution": "continuous"},
+    {"kind": "wall", "name": "Upper-storey wall on the same line",
+     "material": "clay_brick_perforated", "thickness_m": 0.15, "plaster_m": 0.03, "height_m": 2.45},
+    {"kind": "area_point", "name": "Ridge purlin post standing on the wall",
+     "x_m": 1.5, "area_m2": 12.0, "roof": true, "slope_deg": 30,
+     "layers": [{"kNm2": 0.47, "note": "flemish clay tiles incl. battens, SIA 261 tab. 29"},
+                {"kNm2": 0.25, "note": "rafters + boarding, assumed"},
+                {"kNm2": 0.10, "note": "insulation, assumed"},
+                {"kNm2": 0.20, "note": "ceiling lining, assumed"}],
+     "use": "H"},
+    {"kind": "masonry_over_opening", "name": "Brickwork between the beam and the slab",
+     "material": "clay_brick_perforated", "thickness_m": 0.15, "height_m": 0.35,
+     "arching": "45", "arching_ok": false}
+  ],
+  "beam": {"material": "steel", "family": "HEB", "grade": "S235", "members": 1,
+           "restrained": true, "deflection": "brittle"},
+  "supports": {
+    "left": {"type": "masonry", "wall_thickness_m": 0.15, "bearing_m": 0.2},
+    "right": {"type": "post", "height_m": 2.45, "family": "SHS", "grade": "S235",
+              "soil_qRd_kNm2": 200, "note": "soil value illustrative; ask the engineer/geotechnician"}
+  },
+  "props": {"spacing_m": 1.0, "rows": 2}
+}

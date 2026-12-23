@@ -1434,7 +1434,7 @@ const LEDS = {
     {"id":"R-Z1","a":[608,781.5],"b":[706,781.5],"vers":"n"},
     {"id":"R-Z2","a":[1026,662.2],"b":[1241,662.2],"vers":"s"},
     {"id":"R-Z3","a":[1026,574.8],"b":[1241,574.8],"vers":"n"},
-    // 23.12.2026: {"id":"R-Z4","a":[1290.6,394],"b":[1290.6,481],"vers":"e"} left out: after v74 it lies in front of the new bench / behind the moved sofa (sandbox to fix)
+    {"id":"R-Z4","a":[1279,399],"b":[1279,479],"vers":"e","bas":40},   // 23.12.2026 sandbox v75: under the front of the bench seat
     {"id":"R-Z5","a":[824.6,800],"b":[824.6,1180],"vers":"e"},
     {"id":"R-Z6","a":[350,796.6],"b":[703,796.6],"vers":"s","bas":3},
     {"id":"R-Z7","a":[461.6,832],"b":[461.6,992],"vers":"w","bas":9},
@@ -1461,7 +1461,7 @@ const LEDS = {
     {"id":"S-Z4","a":[831,502],"b":[831,618],"vers":"w","bas":43},
     {"id":"S-Z5","a":[831.4,506],"b":[831.4,614],"vers":"w","bas":191},
     {"id":"S-Z6","a":[683.4,395],"b":[683.4,632],"vers":"e"},
-    // 23.12.2026: {"id":"S-Z7","a":[361,794.6],"b":[632,794.6],"vers":"s","bas":60} left out: after v74 it lies in front of the new bench / behind the moved sofa (sandbox to fix)
+    {"id":"S-Z7","a":[735.4,887],"b":[735.4,1156],"vers":"w","bas":60},   // 23.12.2026 sandbox v75: along the moved toy storage
     {"id":"S-Z8","a":[1043.8,937],"b":[1043.8,1133],"vers":"w","bas":76},
     {"id":"S-Z11","a":[1118.1,931],"b":[1118.1,1033],"vers":"e","bas":82},
     {"id":"S-Z12","a":[1134.4,1059],"b":[1134.4,1102],"vers":"e"},
@@ -1966,7 +1966,8 @@ const RENDERS = [['sejour', 'up', 'u_sej'], ['sam-2026-12-20', 'up', 'u_sam'], [
 const gal = document.getElementById('gallery'), lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img');
 let lbi = 0, opener = null;
 // project renders live in a folder named after the plan they show, so a new plan never shows a cached older picture
-const PR_RENDERS = 'rendus/projet-2026-12-21a/';   // 21a (21.12.2026): sandbox v73 (fireplace B, decor, LEDs), new renderer blender/render_gallery.py (Cycles, sun + sky, lake backplate, PBR by material name)
+const PR_RENDERS = 'rendus/projet-2026-12-23a/';   // 23a (23.12.2026): sandbox v74 + v75 LEDs (cloakroom bench, kitchen wall unit and shelves, playroom, roof LED bars)
+// was:   // 21a (21.12.2026): sandbox v73 (fireplace B, decor, LEDs), new renderer blender/render_gallery.py (Cycles, sun + sky, lake backplate, PBR by material name)
 // was:   // 20a (20.12.2026): all 18 re-rendered (bays 3.44 + 3.34 m with the 50 cm fireplace column, 1.25 m wall at the dining room's SE corner, basement T-pier stem 25 cm, stair on the 1964 sheet 32/11); 11a (11.11.2026): all 18 re-rendered after the sandbox port (pivot entrance door, back-to-back cupboards, kitchen corner counter and condemned door, island plateau, L sofa, stone fireplace, fixed bays, bedroom bed against the north wall with a new view, L dressing; lower doors 90 cm); 10a (10.11.2026): all 18 re-rendered on the 1964 plans (walls, roof, stair, fixtures migrated); 09d 09d (09.11.2026, night): living space and dining re-rendered with the bays on a 45 cm sill (the band kept up to there), the other views copied from 09c; 09c (09.11.2026, evening): W-C corridor, entrance, living space, stair and kitchen re-rendered with the east–west corridor and its back-to-back cupboards; 09b (09.11.2026, later): the main bedroom re-rendered with its free-standing headboard wall and the shelves behind it, the other views copied from 09a; 09a (09.11.2026): kitchen, living space, dining and entrance re-rendered with the compact L island (the living space's camera moved 0.4 m east, 19 mm); 08d (08.11.2026, night): all 18 views re-rendered with the evening's changes (W-C corridor, kitchen tall cupboard and outward terrace door, tilt-only salon bays); 08c (08.11.2026, late evening): entrance, stair and living space re-rendered and the new W-C corridor view, for the W-C corridor's option A (cupboards on both sides, the W-C at the end, straight stair guard); 08b: 08.11.2026 evening: kitchen re-rendered with the island in the middle (08: entrance and kitchen re-rendered (the entrance keeps its recess, shorter tall units)); 07.11: upper floor (no roof windows, dressing door where it is today)
 const rsrc = r => r[3] === 'pr' ? PR_RENDERS + r[0].slice(3) + '.jpg' : 'rendus/' + r[0] + '.jpg';
 const rname = ([, lvl, k, v], short) => { const r = VD[v].rooms[lvl].find(q => q.k === k.split('/')[0]); return ((TXT[v].sub || {})[k] || TXT[v].name[r.k] || r.fr) + (v === 'pr' && !short ? ' · projet' : ''); };

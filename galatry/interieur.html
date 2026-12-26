@@ -1101,15 +1101,19 @@ function fixturesPr(){
   // 60 cm, pantry 57 cm, cupboard 60 cm, ovens 60 cm next to the corner worktop (oven 0.78–1.38 m, steam oven and microwave in one 45 cm unit
   // 1.40–1.85 m); plinth set back, door
   // joints as in the sandbox. Was one 2.05 m block, rect(1507.4, 403, 1724.1, 441.1)
+  // 24.12.2026 (sandbox v76/v77 port, R-M71, R-M72, R-M60, R-M61): the ovens and the cupboard swap places: fridge-freezer, pantry, ovens
+  // (x 16.31–16.91), cupboard next to the corner worktop (x 16.91–17.51). The ovens' joints (43, 186) and their glass move one column west;
+  // the glass keeps this page's 1 cm margins (the sandbox's x 16.3155–16.9105). Were the cupboard's [1631.3, 1691.3, [186]], the ovens'
+  // [1691.3, 1751.3, [43, 186]] and their glass at x 16.923–17.503
   block(U, MAT.dark, rect(1514, 393, 1751.3, 451.8), 0, 8); block(U, MAT.greige, rect(1514, 393, 1751.3, 455.8), 8, 225); solid('up', rect(1514, 393, 1751.3, 455.8));
-  [[1514, 1574, [80, 186]], [1574, 1631.3, [186]], [1631.3, 1691.3, [186]], [1691.3, 1751.3, [43, 186]]].forEach(([x0, x1, js], i) => {
+  [[1514, 1574, [80, 186]], [1574, 1631.3, [186]], [1631.3, 1691.3, [43, 186]], [1691.3, 1751.3, [186]]].forEach(([x0, x1, js], i) => {
     if (i) block(U, MAT.carcass, rect(x0 - .4, 455.8, x0 + .4, 456.6), 9, 224, {cast: false});
     js.forEach(y => block(U, MAT.carcass, rect(x0 + .5, 455.8, x1 - .5, 456.4), y - .4, y + .4, {cast: false})); });
-  [[78, 138], [140, 185]].forEach(([a, b]) => block(U, MAT.blackGlass, rect(1692.3, 455.8, 1750.3, 457.3), a, b));   // oven, steam oven + microwave
+  [[78, 138], [140, 185]].forEach(([a, b]) => block(U, MAT.blackGlass, rect(1632.3, 455.8, 1690.3, 457.3), a, b));   // oven, steam oven + microwave
   // wall units 35 cm deep over the back worktop, on both sides of the sink's window (user, 03.11.2026, variant B): south of the window from
   // 1.45 to 2.25 m; in the north corner, over the worktop's return and in line with the tall units, 1.45 to 2.05 m under the sloping ceiling
   // 11.11.2026 (sandbox): 1.50–2.25 m, 0.85 m on the north wall up to the corner, 1.80 m on the east wall from the window to the south-east corner
-  // 20.12.2026: the north one only over the 49 cm corner worktop, beside the ovens' column
+  // 20.12.2026: the north one only over the 49 cm corner worktop, beside the ovens' column (24.12.2026, sandbox v76: the cupboard's column now)
   // 23.12.2026 (sandbox v74 port, R-M38): the corner one 63 cm deep like the columns, its front in line with theirs (z 4.558), its east
   // side stopped at the east window's reveal and cut square to the wall; its back on this page's north wall face (z 3.917, 3.93 in the
   // sandbox). Was [[1751.3, 391.7], [1800.4, 391.7], [1808.8, 426.7], [1751.3, 426.7]], 35 cm. The 35 cm east one becomes two oak shelves
@@ -1201,18 +1205,51 @@ function fixturesPr(){
   // north of the door and the windowless west façade; a chest of drawers as an island; a low bench in the niche under a full-height mirror
   // 11.11.2026 (sandbox, option A): wardrobes in an L (north 3.34 m, east 2.11 m, 12 cm short of the door), chest-island 1.20 × 0.60 m,
   // a bench under the south-west window, the slanted west façade left free with a tall mirror
-  cupboard(U, 'up', 0, rect(262, 391.2, 597.2, 451.2), 220);
-  cupboard(U, 'up', 0, rect(537.2, 451.2, 597.2, 664), 220);
-  [[373, 390, 373, 451], [485, 390, 485, 451], [537, 557, 597, 557]].forEach(([a, b, c, d]) => block(U, MAT.carcass, rect(Math.min(a, c) - .4, Math.min(b, d) - .4, Math.max(a, c) + .4, Math.max(b, d) + .4), 2, 218, {cast: false}));
   cupboard(U, 'up', 0, rect(380, 540, 440, 660), 90, true);
   // 20.12.2026 (sandbox port, dressing final): on the slanted west wall a 1.50 m wardrobe (north) and a 1.25 m low unit with drawers
   // (toward the window), 60 cm deep, turned with the wall; a 1.54 m chest of drawers under the window instead of the bench; overhead
   // cupboards from 2.22 m up to 2 cm under the sloping ceiling over the east wardrobe, the slanted one and the door (interior.py UP). The
   // tall mirror on the slanted wall goes with it (the sandbox's mirror is decor, not ported)
-  cupboard(U, 'up', 0, [[243.1, 453], [301.4, 467], [266.3, 612.8], [208, 598.8]], 220);
-  { const f = frame(301.4, 467, 266.3, 612.8, [400, 600]); [50, 100].forEach(sv => fb(U, MAT.carcass, f, sv - .4, sv + .4, 0, .8, 2, 218, {cast: false})); }   // door joints
-  cupboard(U, 'up', 0, [[208, 598.8], [266.3, 612.9], [237, 734.4], [178.7, 720.3]], 80, true);
-  cupboard(U, 'up', 0, rect(176, 735, 330, 780), 80, true);
+  // 24.12.2026 (sandbox v76/v77 port, R-M19, R-M20, R-M77, R-M81, R-M23, interior.py UP): the dressing as made-to-measure joinery, drawn
+  // with the sandbox's surMesure(): each body follows its outline, its plinth (8 cm) set back 5 cm under the front edge only (m.facade,
+  // the edge from poly[facade] to the next point) so that it runs on into the next unit, equal doors or drawer fronts along that edge
+  // between filler strips (m.fileur [start, end], 4 cm cheeks in the inside corners, plus the blind corner behind a neighbour), the
+  // horizontal drawer joints at m.joints, and for the low pieces an oak top 3 cm proud 1.5 cm at the front. The north wardrobe runs to
+  // the slanted wall and the slanted one meets it in a mitre at z 4.53 (no gap in the corner any more); the low unit on the slanted wall
+  // runs on to the chest under the window, cut to the slanted wall, with one oak top. This page's north and slanted walls are the
+  // sandbox's faces (z 3.93 and the 13.6° line); its east partition is 10 cm (face at x 5.97, the sandbox's 5.96), so the north and east
+  // wardrobes' backs go to x 5.972 as before and the north one's first filler is 65.2 (the sandbox's 64 from x 5.96), which keeps every
+  // joint where the sandbox has it. Joints are this page's 0.8 cm carcass strips, 0.6 cm proud. Were cupboard() blocks: the north one
+  // rect(262, 391.2, 597.2, 451.2) with joints at x 3.73 and 4.85, the east one rect(537.2, 451.2, 597.2, 664) with a joint at z 5.57, the
+  // slanted one [[243.1, 453], [301.4, 467], [266.3, 612.8], [208, 598.8]] with joints at 50 and 100 cm, the low unit [[208, 598.8],
+  // [266.3, 612.9], [237, 734.4], [178.7, 720.3]] and the chest rect(176, 735, 330, 780), both with an oak top
+  const offsetEdges = (poly, d) => {   // the sandbox's offset(): mitred, d[i] per edge, positive = outward
+    const s = area(poly) > 0 ? 1 : -1, n = poly.length, lines = [];
+    for (let i = 0; i < n; i++){ const a = poly[i], b = poly[(i + 1) % n], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz), nx = s * dz / L, nz = -s * dx / L;
+      lines.push([[a[0] + nx * d[i], a[1] + nz * d[i]], [b[0] + nx * d[i], b[1] + nz * d[i]]]); }
+    return lines.map((l, i) => { const p = lines[(i - 1 + n) % n], [x1, z1] = p[0], [x2, z2] = p[1], [x3, z3] = l[0], [x4, z4] = l[1];
+      const den = (x1 - x2) * (z3 - z4) - (z1 - z2) * (x3 - x4); if (Math.abs(den) < 1e-6) return l[0];
+      const t = ((x1 - x3) * (z3 - z4) - (z1 - z3) * (x3 - x4)) / den; return [x1 + t * (x2 - x1), z1 + t * (z2 - z1)]; });
+  };
+  const surMesure = (grp, lvl, fl, m) => {
+    const P = m.poly, n = P.length, i = m.facade, A = P[i], B = P[(i + 1) % n], L = Math.hypot(B[0] - A[0], B[1] - A[1]);
+    const s = area(P) > 0 ? 1 : -1, t = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], out = [A[0] + s * t[1] * 10, A[1] - s * t[0] * 10];   // a point in front of the front edge
+    const bas = m.type === 'commode', top = fl + m.h, low = fl + 8, ht = bas ? top - 3 : top, f = frame(A[0], A[1], B[0], B[1], out);
+    block(grp, MAT.dark, offsetEdges(P, P.map((_, k) => k === i ? -5 : 0)), fl, low);
+    block(grp, MAT.front, P, low, ht);
+    if (bas) block(grp, MAT.oak, offsetEdges(P, P.map((_, k) => k === i ? 1.5 : 0)), ht, top);
+    const [a0, a1] = m.fileur || [0, 0], k = m.portes || Math.max(1, Math.round((L - a0 - a1) / 55)), ds = [];
+    if (a0) ds.push(a0); for (let j = 1; j < k; j++) ds.push(a0 + (L - a0 - a1) * j / k); if (a1) ds.push(L - a1);
+    ds.forEach(d => fb(grp, MAT.carcass, f, d - .4, d + .4, 0, .6, low + .5, ht - .5, {cast: false}));   // door joints and filler strips
+    (m.joints || []).forEach(y => fb(grp, MAT.carcass, f, a0 + .5, L - a1 - .5, 0, .6, fl + y - .4, fl + y + .4, {cast: false}));   // drawer joints
+    solid(lvl, P);
+  };
+  [{id: 'R-M19', type: 'armoire', poly: [[257.6, 393], [597.2, 393], [597.2, 453], [243.1, 453]], h: 220, facade: 2, fileur: [65.2, 65.8], portes: 4},
+   {id: 'R-M20', type: 'armoire', poly: [[536, 453], [597.2, 453], [597.2, 664], [536, 664]], h: 220, facade: 3, fileur: [0, 4], portes: 4},
+   {id: 'R-M77', type: 'armoire', poly: [[243.1, 453], [304.86, 453], [266.3, 612.85], [207.95, 598.8]], h: 220, facade: 1, fileur: [4, 0], portes: 3},
+   {id: 'R-M81', type: 'commode', poly: [[207.95, 598.8], [266.3, 612.85], [236.89, 735], [175.17, 735]], h: 80, facade: 1, fileur: [0, 4], portes: 2, joints: [31, 54]},
+   {id: 'R-M23', type: 'commode', poly: [[175.17, 735], [330, 735], [330, 780], [164.3, 780]], h: 80, facade: 0, fileur: [65.7, 0], portes: 2, joints: [31, 54]}]
+    .forEach(m => surMesure(U, 'up', 0, m));
   // 20.12.2026 late (sandbox v70): the overhead cupboards are gone (the user finds them useless)
   // -- bathroom, back to today's 6.8 m² off the corridor: walk-in shower 2.30 × 1.10 m across the north end, under the window (linear
   // drain, fixed glass on the west, open on the east), nothing else on that wall; double basin 1.20 m on the west wall with a mirror,
@@ -1251,8 +1288,10 @@ function fixturesPr(){
   const Nw = frame(1025.7, 393, 1238.5, 393, [1141.2, 439.6]), Ww = frame(1025.7, 393, 1025.7, 475.5, [1141.2, 439.6]), Ew = frame(1233, 393, 1233, 471.9, [1141.2, 439.6]);
   tilePanel(U, MAT.porcW, Nw, 0, 186, 0, 117); tilePanel(U, MAT.porcW, Ww, 0, 85, 0, 120); tilePanel(U, MAT.porcW, Ew, 0, 85, 0, 120);
   block(U, MAT.porcelain, rect(1027, 406.6, 1086.5, 439.6), 30, 42); block(U, MAT.white, rect(1026.2, 415.8, 1027, 430.5), 95, 110, {cast: false}); solid('up', rect(1019, 404.8, 1090.2, 441.5));
-  block(U, MAT.porcelain, rect(1212.4, 393, 1228.6, 418.3), 76, 85); rod(U, MAT.black, [1228.6, 98, 401.8], [1219.9, 98, 403.2], .9); solid('up', rect(1210.1, 393, 1229.4, 420));   // 20.12.2026: against the wall's face
-  // its mirror: decorPr R-M46, 30 × 75 cm (20.12.2026, sandbox v73; was 38 × 65 cm)
+  // 24.12.2026 (sandbox v76/v77 port, R-M27, interior.py UP): the hand basin centred on the WC's axis (z 4.3615), its tap straight on it;
+  // was rect(1212.4, 393, 1228.6, 418.3), the tap from [1228.6, 98, 401.8] to [1219.9, 98, 403.2], solid rect(1210.1, 393, 1229.4, 420)
+  block(U, MAT.porcelain, rect(1212.4, 423.5, 1228.6, 448.8), 76, 85); rod(U, MAT.black, [1228.6, 98, 436.15], [1219.9, 98, 436.15], .9); solid('up', rect(1210.1, 421.8, 1229.4, 450.5));   // 20.12.2026: against the wall's face
+  // its mirror: decorPr R-M46, 30 × 75 cm (20.12.2026, sandbox v73; was 38 × 65 cm); 24.12.2026 (sandbox v77): on the same axis
 
   // -- lower floor (20.12.2026, sandbox port, interior.py LOW). Bedroom: bed 1.40 × 2.00 m on the north wall (no headboard), desk 1.20 ×
   // 0.60 m under the window, the wardrobe 50 cm deep to clear the door
@@ -1406,7 +1445,7 @@ const DECOR = {
     {"id":"R-M52","type":"rideau","poly":[[632,1171],[772,1171],[772,1181],[632,1181]],"h":222,"ton":"sable"},
     {"id":"R-M69","type":"ventilateur","poly":[[525,935],[655,935],[655,1065],[525,1065]],"h":242,"bas":234},
     {"id":"R-M44","type":"miroir","poly":[[608,545],[611,545],[611,655],[608,655]],"h":195,"bas":110,"vers":"e"},
-    {"id":"R-M46","type":"miroir","poly":[[1226.4,398],[1229.4,398],[1229.4,428],[1226.4,428]],"h":190,"bas":115,"vers":"w"},
+    {"id":"R-M46","type":"miroir","poly":[[1226.4,421.15],[1229.4,421.15],[1229.4,451.15],[1226.4,451.15]],"h":190,"bas":115,"vers":"w"},   // 24.12.2026 sandbox v77: on the WC's axis (was z 3.98–4.28)
     {"id":"R-M47","type":"miroir","poly":[[429.5,780],[509.5,780],[509.5,783],[429.5,783]],"h":200,"bas":10,"vers":"n"}],
   low: [
     {"id":"S-M33","type":"lampe","poly":[[451,403],[473,403],[473,425],[451,425]],"h":86,"bas":50},
@@ -1446,13 +1485,13 @@ const LEDS = {
     {"id":"R-Z13","a":[1025.6,394],"b":[1025.6,481],"vers":"e"},
     {"id":"R-Z14","a":[440.6,542],"b":[440.6,658],"vers":"e"},
     {"id":"R-Z15","a":[379.4,542],"b":[379.4,658],"vers":"w"},
-    {"id":"R-Z16","a":[262,453.4],"b":[536,453.4],"vers":"s","bas":219},
+    {"id":"R-Z16","a":[304.9,453.4],"b":[536,453.4],"vers":"s","bas":219},   // 24.12.2026 sandbox v77: from the slanted wardrobe's front corner (was from x 2.62)
     {"id":"R-Z17","a":[535.4,453],"b":[535.4,664],"vers":"w","bas":219},
     {"id":"R-Z18","a":[1754,452.5],"b":[1781,452.5],"vers":"n","bas":149},
     {"id":"R-Z19","a":[1851.5,611],"b":[1891.5,777],"vers":[-0.972,0.234],"bas":149},
     {"id":"R-Z20","a":[1486,716],"b":[1611,716],"vers":"s","bas":84},
     {"id":"R-Z21","a":[824.6,896],"b":[824.6,1028],"vers":"e","bas":147},
-    {"id":"R-Z23","a":[301.9,467.2],"b":[266.7,613],"vers":[0.972,0.234],"bas":219},
+    {"id":"R-Z23","a":[305.1,453.5],"b":[266.6,612.9],"vers":[0.972,0.234],"bas":219},   // 24.12.2026 sandbox v77: along the mitred slanted wardrobe (was [301.9, 467.2] → [266.7, 613])
     {"id":"R-Z25","type":"faite","a":[842,705],"b":[1865,705]},
     {"id":"R-Z26","type":"faite","a":[830,871],"b":[1676,871]}],
   low: [
@@ -1712,12 +1751,12 @@ const INFO_EX = {
 };
 // the project: layout from the project plans (base variant, kitchen upstairs, glazed south façade); finishes and fittings are assumptions
 const INFO_PR = {
-  u_vie: ['Grandes dalles grises 60 × 120 dans la cuisine seulement, à bords droits contre le parquet (dans le prolongement du mur du décrochement de l\'entrée et sur la ligne du mur de la terrasse) ; parquet chêne huilé ailleurs, entrée comprise', 'Enduit lisse, peinture blanche', 'Fermacell peint en blanc, en pente (lambris déposé)', 'plan', 'Cuisine, séjour et salle à manger réunis (68 m²), ouverts sur l\'entrée : la cheminée d\'angle, le pilier et la poutre entre séjour et salle à manger disparaissent, comme le conduit de l\'ancienne chaudière. Sous le faîte, un bout de mur de 1,20 m reste au milieu, entre le salon et la salle à manger (l\'ancien trumeau prolongé) : il remplace l\'ancien mur porteur. Mur de colonnes de 2,37 m depuis le mur du décrochement de l\'entrée (réfrigérateur-congélateur intégré, garde-manger, armoire, fours), plan en L avec l\'évier sous la fenêtre est (retour sud de 40 cm de profondeur, deux tablards en chêne sur le pan de mur plein à côté de sa fenêtre, 20.12.2026), armoire haute d\'angle de 63 cm au-dessus du plan au nord de la fenêtre, façade alignée sur les colonnes, et deux tablards en chêne de 18 cm sur le mur est au sud, avant la fenêtre du retour (23.12.2026), îlot en L de 2,2 m² d\'une seule tranche de quartzite clair (retombées jusqu\'au sol à l\'ouest et au nord, caisson blanc), une branche le long du plan de travail en biais avec la plaque à fleur et son aspiration intégrée, une branche vers le séjour avec 2 chaises hautes, au moins 0,9 m de passage tout autour, table de 8 places orientée nord-sud le long de la baie vitrée est, canapé d\'angle « Gina » (grand côté face à la TV sur le mur de la chambre, méridienne face au lac), table basse, fauteuil dans l\'angle sud-ouest, cheminée en bloc de 70 cm devant le trumeau de 50 cm entre les deux baies (option B, 20.12.2026) : socle en marbre noir de 90 × 65 cm, foyer vitré sur trois côtés de 70 × 45 cm, hotte enduite jusqu\'au plafond, combustible à choisir ; chaises type About A Chair, suspension linéaire de 1,60 m au-dessus de la table, tapis, lampadaire, plante, machine à café ; la porte de la cuisine sur la terrasse est condamnée (bas muré, fenêtre et vitrage jusqu\'au toit), le plan de travail tourne le coin. Escalier ouvert avec un garde-corps vitré droit au-dessus de la volée basse, le mur côté couloir du W-C gardé, fenêtre nord jusqu\'au sol côté escalier, pas de fenêtre de toit (le toit s\'isole par l\'intérieur), deux vitrages fixes jusqu\'au sol au sud, d\'une seule pièce, sans ouvrant ni garde-corps, terrasse bordée d\'un garde-corps en verre. Matériaux supposés.'],
+  u_vie: ['Grandes dalles grises 60 × 120 dans la cuisine seulement, à bords droits contre le parquet (dans le prolongement du mur du décrochement de l\'entrée et sur la ligne du mur de la terrasse) ; parquet chêne huilé ailleurs, entrée comprise', 'Enduit lisse, peinture blanche', 'Fermacell peint en blanc, en pente (lambris déposé)', 'plan', 'Cuisine, séjour et salle à manger réunis (68 m²), ouverts sur l\'entrée : la cheminée d\'angle, le pilier et la poutre entre séjour et salle à manger disparaissent, comme le conduit de l\'ancienne chaudière. Sous le faîte, un bout de mur de 1,20 m reste au milieu, entre le salon et la salle à manger (l\'ancien trumeau prolongé) : il remplace l\'ancien mur porteur. Mur de colonnes de 2,37 m depuis le mur du décrochement de l\'entrée (réfrigérateur-congélateur intégré, garde-manger, fours, puis l\'armoire à côté du plan d\'angle, 24.12.2026), plan en L avec l\'évier sous la fenêtre est (retour sud de 40 cm de profondeur, deux tablards en chêne sur le pan de mur plein à côté de sa fenêtre, 20.12.2026), armoire haute d\'angle de 63 cm au-dessus du plan au nord de la fenêtre, façade alignée sur les colonnes, et deux tablards en chêne de 18 cm sur le mur est au sud, avant la fenêtre du retour (23.12.2026), îlot en L de 2,2 m² d\'une seule tranche de quartzite clair (retombées jusqu\'au sol à l\'ouest et au nord, caisson blanc), une branche le long du plan de travail en biais avec la plaque à fleur et son aspiration intégrée, une branche vers le séjour avec 2 chaises hautes, au moins 0,9 m de passage tout autour, table de 8 places orientée nord-sud le long de la baie vitrée est, canapé d\'angle « Gina » (grand côté face à la TV sur le mur de la chambre, méridienne face au lac), table basse, fauteuil dans l\'angle sud-ouest, cheminée en bloc de 70 cm devant le trumeau de 50 cm entre les deux baies (option B, 20.12.2026) : socle en marbre noir de 90 × 65 cm, foyer vitré sur trois côtés de 70 × 45 cm, hotte enduite jusqu\'au plafond, combustible à choisir ; chaises type About A Chair, suspension linéaire de 1,60 m au-dessus de la table, tapis, lampadaire, plante, machine à café ; la porte de la cuisine sur la terrasse est condamnée (bas muré, fenêtre et vitrage jusqu\'au toit), le plan de travail tourne le coin. Escalier ouvert avec un garde-corps vitré droit au-dessus de la volée basse, le mur côté couloir du W-C gardé, fenêtre nord jusqu\'au sol côté escalier, pas de fenêtre de toit (le toit s\'isole par l\'intérieur), deux vitrages fixes jusqu\'au sol au sud, d\'une seule pièce, sans ouvrant ni garde-corps, terrasse bordée d\'un garde-corps en verre. Matériaux supposés.'],
   u_ch2: ['Parquet chêne', 'Peinture blanche ; enduit à la chaux brun sur tout le mur nord', 'Fermacell, enduit taupe', 'plan', 'Ancienne chambre sud. Porte au bout est du mur du couloir (11.11.2026), affleurante à huisserie invisible, battant enduit comme le mur (20.12.2026). Le lit de 2,00 × 2,00 m est contre le mur nord, sans tête de lit, et regarde la porte-fenêtre côté lac ; chevets ronds des deux côtés, banc en bois massif au pied du lit (1,33 m libres jusqu\'à la fenêtre, 20.12.2026) ; étagères ouvertes en chêne de 40 cm le long du mur du salon, dès la porte. Suspensions cocon au-dessus des chevets, LED rasante au pied du mur enduit, tapis en jute, rideaux sable, ventilateur de plafond (20.12.2026).'],
   u_bain: ['Grès cérame grand format', 'Grès cérame jusqu\'à 2,10 m', 'Fermacell peint en blanc', 'plan', 'Salle de bain refaite à sa place (6,5 m²), porte sur le couloir comme aujourd\'hui : douche à l\'italienne de 2,04 × 1,00 m sous la fenêtre (caniveau, vitre fixe de 0,93 m côté WC, entrée à gauche), siège maçonné carrelé le long du mur ouest jusqu\'au meuble vasque ; mitigeur encastré dans le décrochement de 17 cm au fond, qui continue en bâti du WC suspendu jusqu\'à 2,20 m ; double vasque de 1,20 m et miroir sur le mur ouest, sèche-serviettes au-dessus du siège, armoire de 88 × 30 cm derrière la porte (20.12.2026). Pas de baignoire.'],
-  u_bur: ['Parquet chêne', 'Peinture blanche', 'Fermacell peint en blanc', 'plan', 'Ancienne chambre nord, porte de 90 cm au bout du couloir. Dressing : armoires à portes coulissantes sur le mur nord (3,34 m) et le mur est (2,11 m), sur le mur en biais une armoire de 1,50 m puis un meuble bas de 1,25 m vers la fenêtre, commode de 1,54 m sous la fenêtre sud-ouest, commode-îlot de 1,20 × 0,60 m au milieu (20.12.2026).'],
+  u_bur: ['Parquet chêne', 'Peinture blanche', 'Fermacell peint en blanc', 'plan', 'Ancienne chambre nord, porte de 90 cm au bout du couloir. Dressing en menuiserie sur mesure (24.12.2026) : armoires sur le mur nord jusqu\'au mur en biais (3,38 m au mur) et sur le mur est (2,11 m), sur le mur en biais une armoire de 1,50 m raccordée d\'onglet à l\'armoire nord, puis un meuble bas à tiroirs (1,40 m au mur) jusqu\'à la commode de 1,55 m sous la fenêtre sud-ouest, coupée selon le mur en biais, avec un dessus en chêne continu ; portes de largeur égale, joues de 4 cm dans les angles, socle en retrait continu ; commode-îlot de 1,20 × 0,60 m au milieu.'],
   u_cor: ['Parquet chêne', 'Peinture blanche', 'Fermacell peint en blanc', 'plan', 'Couloir gardé comme aujourd\'hui (1,22 m de large) : il part de la pièce de vie à côté de l\'escalier et dessert par ses trois portes la chambre parentale au sud, la salle de bain au nord et le dressing au milieu du fond.'],
-  u_wc: ['Grès cérame', 'Grès cérame, peinture', 'Fermacell peint en blanc', 'plan', 'W-C invités au fond de son couloir, porte coulissante dans la cloison à la place de la porte d\'aujourd\'hui (20.12.2026) ; agrandi sur l\'ancien conduit de la chaudière (1,96 × 1,03 m) : WC suspendu sur le mur ouest, lave-mains et miroir sur le mur est.'],
+  u_wc: ['Grès cérame', 'Grès cérame, peinture', 'Fermacell peint en blanc', 'plan', 'W-C invités au fond de son couloir, porte coulissante dans la cloison à la place de la porte d\'aujourd\'hui (20.12.2026) ; agrandi sur l\'ancien conduit de la chaudière (1,96 × 1,03 m) : WC suspendu sur le mur ouest, lave-mains et miroir sur le mur est, dans l\'axe du WC (24.12.2026).'],
   u_cwc: ['Parquet chêne', 'Peinture blanche', 'Fermacell peint en blanc', 'plan', 'Couloir est-ouest de 0,82 m, du vestibule au mur de l\'escalier, le long du W-C (sa porte donne dessus) : au sud, un bloc d\'armoires dos à dos de 2,16 m, h 2,13 m, aligné sur le garde-corps de l\'escalier, ouvert des deux côtés (11.11.2026).'],
   u_ves: ['Parquet chêne', 'Peinture blanche', 'Fermacell peint en blanc', 'plan', 'Vestibule ouvert vers la pièce de vie et fermé côté cuisine par le mur biais d\'aujourd\'hui, gardé jusqu\'à l\'ancienne porte de la cuisine. Porte d\'entrée pivotante de 1,40 m en chêne dans le cadre en biais, panneau fixe dépoli réduit à 0,61 m (11.11.2026) ; à droite en entrant, un banc vestiaire en chêne, chaussures dessous, crochets et tablette à chapeaux (23.12.2026).'],
   chambre: ['Parquet chêne', 'Peinture blanche', 'Plâtre lisse', 'plan', 'La seule chambre du bas (17 m²) : elle reprend le bout du couloir, où se loge l\'armoire. Lit de 1,40 m au nord, bureau de 1,20 m sous la fenêtre sud-ouest, armoire de 50 cm de profondeur pour dégager la porte (20.12.2026).'],
@@ -1966,7 +2005,8 @@ const RENDERS = [['sejour', 'up', 'u_sej'], ['sam-2026-12-20', 'up', 'u_sam'], [
 const gal = document.getElementById('gallery'), lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img');
 let lbi = 0, opener = null;
 // project renders live in a folder named after the plan they show, so a new plan never shows a cached older picture
-const PR_RENDERS = 'rendus/projet-2026-12-23a/';   // 23a (23.12.2026): sandbox v74 + v75 LEDs (cloakroom bench, kitchen wall unit and shelves, playroom, roof LED bars)
+const PR_RENDERS = 'rendus/projet-2026-12-24a/';   // 24a (24–26.12.2026): sandbox v76/v77 (kitchen columns fridge, pantry, ovens, cupboard; WC basin on the WC axis; made-to-measure dressing); cuisine, dressing, couloir_wc, vie, entree re-rendered, the rest copied from 23a
+// was:   // 23a (23.12.2026): sandbox v74 + v75 LEDs (cloakroom bench, kitchen wall unit and shelves, playroom, roof LED bars)
 // was:   // 21a (21.12.2026): sandbox v73 (fireplace B, decor, LEDs), new renderer blender/render_gallery.py (Cycles, sun + sky, lake backplate, PBR by material name)
 // was:   // 20a (20.12.2026): all 18 re-rendered (bays 3.44 + 3.34 m with the 50 cm fireplace column, 1.25 m wall at the dining room's SE corner, basement T-pier stem 25 cm, stair on the 1964 sheet 32/11); 11a (11.11.2026): all 18 re-rendered after the sandbox port (pivot entrance door, back-to-back cupboards, kitchen corner counter and condemned door, island plateau, L sofa, stone fireplace, fixed bays, bedroom bed against the north wall with a new view, L dressing; lower doors 90 cm); 10a (10.11.2026): all 18 re-rendered on the 1964 plans (walls, roof, stair, fixtures migrated); 09d 09d (09.11.2026, night): living space and dining re-rendered with the bays on a 45 cm sill (the band kept up to there), the other views copied from 09c; 09c (09.11.2026, evening): W-C corridor, entrance, living space, stair and kitchen re-rendered with the east–west corridor and its back-to-back cupboards; 09b (09.11.2026, later): the main bedroom re-rendered with its free-standing headboard wall and the shelves behind it, the other views copied from 09a; 09a (09.11.2026): kitchen, living space, dining and entrance re-rendered with the compact L island (the living space's camera moved 0.4 m east, 19 mm); 08d (08.11.2026, night): all 18 views re-rendered with the evening's changes (W-C corridor, kitchen tall cupboard and outward terrace door, tilt-only salon bays); 08c (08.11.2026, late evening): entrance, stair and living space re-rendered and the new W-C corridor view, for the W-C corridor's option A (cupboards on both sides, the W-C at the end, straight stair guard); 08b: 08.11.2026 evening: kitchen re-rendered with the island in the middle (08: entrance and kitchen re-rendered (the entrance keeps its recess, shorter tall units)); 07.11: upper floor (no roof windows, dressing door where it is today)
 const rsrc = r => r[3] === 'pr' ? PR_RENDERS + r[0].slice(3) + '.jpg' : 'rendus/' + r[0] + '.jpg';

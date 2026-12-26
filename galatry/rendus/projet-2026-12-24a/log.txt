@@ -1,0 +1,178 @@
+BlenderMCP addon registered
+15:58:21 | INFO: Data are loaded, start creating Blender stuff
+15:58:21 | INFO: Blender create Mesh node 0
+15:58:21 | INFO: Blender create Mesh node 1
+15:58:21 | INFO: Blender create Mesh node 2
+15:58:21 | INFO: Blender create Mesh node 3
+15:58:21 | INFO: Blender create Mesh node 4
+15:58:22 | INFO: Blender create Mesh node 5
+15:58:22 | INFO: Blender create Mesh node 6
+15:58:22 | INFO: Blender create Mesh node 7
+15:58:22 | INFO: Blender create Mesh node 8
+15:58:22 | INFO: Blender create Mesh node 9
+15:58:22 | INFO: Blender create Mesh node 10
+15:58:22 | INFO: Blender create Mesh node 11
+15:58:22 | INFO: Blender create Mesh node 12
+15:58:22 | INFO: Blender create Mesh node 13
+15:58:22 | INFO: Blender create Mesh node 14
+15:58:22 | INFO: Blender create Mesh node 15
+15:58:22 | INFO: Blender create Mesh node 16
+15:58:22 | INFO: Blender create Mesh node 17
+15:58:22 | INFO: Blender create Mesh node 18
+15:58:22 | INFO: Blender create Mesh node 19
+15:58:22 | INFO: Blender create Mesh node 20
+15:58:22 | INFO: Blender create Mesh node 21
+15:58:22 | INFO: Blender create Mesh node 22
+15:58:22 | INFO: Blender create Mesh node 23
+15:58:22 | INFO: Blender create Mesh node 24
+15:58:22 | INFO: Blender create Mesh node 25
+15:58:22 | INFO: Blender create Mesh node 26
+15:58:22 | INFO: Blender create Mesh node 27
+15:58:22 | INFO: Blender create Mesh node 28
+15:58:22 | INFO: Blender create Mesh node 29
+15:58:22 | INFO: Blender create Mesh node 30
+15:58:22 | INFO: Blender create Mesh node 31
+15:58:22 | INFO: Blender create Mesh node 32
+15:58:22 | INFO: Blender create Mesh node 33
+15:58:22 | INFO: Blender create Mesh node 34
+15:58:22 | INFO: Blender create Mesh node 35
+15:58:22 | INFO: Blender create Mesh node 36
+15:58:22 | INFO: Blender create Mesh node 37
+15:58:22 | INFO: Blender create Mesh node 38
+15:58:22 | INFO: Blender create Mesh node 39
+15:58:22 | INFO: Blender create Mesh node 40
+15:58:22 | INFO: Blender create Mesh node 41
+15:58:22 | INFO: Blender create Mesh node 42
+15:58:22 | INFO: Blender create Mesh node 43
+15:58:22 | INFO: Blender create Mesh node 44
+15:58:22 | INFO: Blender create Mesh node 45
+15:58:22 | INFO: Blender create Mesh node 46
+15:58:22 | INFO: Blender create Mesh node 47
+15:58:22 | INFO: Blender create Mesh node 48
+15:58:22 | INFO: Blender create Mesh node 49
+15:58:22 | INFO: Blender create Mesh node 50
+15:58:22 | INFO: Blender create Mesh node 51
+15:58:22 | INFO: Blender create Mesh node 52
+15:58:22 | INFO: Blender create Mesh node 53
+15:58:22 | INFO: Blender create Mesh node 54
+15:58:22 | INFO: Blender create Mesh node 55
+15:58:22 | INFO: Blender create Mesh node 56
+15:58:22 | INFO: Blender create Mesh node 57
+15:58:22 | INFO: Blender create Mesh node 58
+15:58:22 | INFO: Blender create Mesh node 59
+15:58:22 | INFO: Blender create Mesh node 60
+15:58:22 | INFO: Blender create Mesh node 61
+15:58:22 | INFO: Blender create Mesh node 62
+15:58:22 | INFO: Blender create Mesh node 63
+15:58:22 | INFO: Blender create Mesh node 64
+15:58:22 | INFO: Blender create Mesh node 65
+15:58:22 | INFO: Blender create Mesh node 66
+15:58:22 | INFO: Blender create Mesh node 67
+15:58:22 | INFO: Blender create Mesh node 68
+15:58:22 | INFO: Blender create Mesh node 69
+15:58:22 | INFO: Blender create Mesh node 70
+15:58:22 | INFO: Blender create Mesh node 71
+15:58:22 | INFO: Blender create Mesh node 72
+15:58:22 | INFO: Blender create Mesh node 73
+15:58:22 | INFO: Blender create Mesh node 74
+15:58:22 | INFO: Blender create Mesh node 75
+15:58:22 | INFO: Blender create Mesh node 76
+15:58:22 | INFO: Blender create Mesh node 77
+15:58:22 | INFO: Blender create Mesh node 78
+15:58:22 | INFO: Blender create Mesh node 79
+15:58:22 | INFO: Blender create Mesh node 80
+15:58:22 | INFO: Blender create Mesh node 81
+15:58:22 | INFO: Blender create Mesh node 82
+15:58:22 | INFO: Blender create Mesh node 83
+15:58:22 | INFO: Blender create Mesh node 84
+15:58:22 | INFO: Blender create Mesh node 85
+15:58:22 | INFO: Blender create Mesh node 86
+15:58:22 | INFO: Blender create Mesh node 87
+15:58:22 | INFO: Blender create Mesh node 88
+15:58:22 | INFO: Blender create Mesh node 89
+15:58:22 | INFO: Blender create Mesh node 90
+15:58:22 | INFO: Blender create Mesh node 91
+15:58:22 | INFO: Blender create Mesh node 92
+15:58:22 | INFO: Blender create Mesh node 93
+15:58:22 | INFO: Blender create Mesh node 94
+15:58:22 | INFO: Blender create Mesh node 95
+15:58:22 | INFO: Blender create Mesh node 96
+15:58:22 | INFO: Blender create Mesh node 97
+15:58:22 | INFO: Blender create Mesh node 98
+15:58:22 | INFO: Blender create Mesh node 99
+15:58:22 | INFO: Blender create Mesh node 100
+15:58:22 | INFO: Blender create Mesh node 101
+15:58:22 | INFO: Blender create Mesh node 102
+15:58:22 | INFO: Blender create Mesh node 103
+15:58:22 | INFO: Blender create Mesh node 104
+15:58:22 | INFO: Blender create Mesh node 105
+15:58:22 | INFO: Blender create Mesh node 106
+15:58:22 | INFO: Blender create Mesh node 107
+15:58:22 | INFO: Blender create Mesh node 108
+15:58:22 | INFO: Blender create Mesh node 109
+15:58:22 | INFO: Blender create Mesh node 110
+15:58:22 | INFO: Blender create Mesh node 111
+15:58:22 | INFO: Blender create Mesh node 112
+15:58:22 | INFO: Blender create Mesh node 113
+15:58:22 | INFO: Blender create Mesh node 114
+15:58:22 | INFO: Blender create Mesh node 115
+15:58:22 | INFO: Blender create Mesh node 116
+15:58:22 | INFO: Blender create Mesh node 117
+15:58:22 | INFO: Blender create Mesh node 118
+15:58:22 | INFO: Blender create Mesh node 119
+15:58:22 | INFO: Blender create Mesh node 120
+15:58:22 | INFO: Blender create Mesh node 121
+15:58:22 | INFO: Blender create Mesh node 122
+15:58:22 | INFO: Blender create Mesh node 123
+15:58:22 | INFO: Blender create Mesh node 124
+15:58:22 | INFO: Blender create Mesh node 125
+15:58:22 | INFO: Blender create Mesh node 126
+15:58:22 | INFO: Blender create Mesh node 127
+15:58:22 | INFO: Blender create Mesh node 128
+15:58:22 | INFO: Blender create Mesh node 129
+15:58:22 | INFO: Blender create Mesh node 130
+15:58:22 | INFO: Blender create Mesh node 131
+15:58:22 | INFO: Blender create Mesh node 132
+15:58:22 | INFO: Blender create Mesh node 133
+15:58:22 | INFO: Blender create Mesh node 134
+15:58:22 | INFO: Blender create Mesh node 135
+15:58:22 | INFO: Blender create Mesh node 136
+15:58:22 | INFO: Blender create Mesh node 137
+15:58:22 | INFO: Blender create Mesh node 138
+15:58:22 | INFO: Blender create Mesh node 139
+15:58:22 | INFO: Blender create Mesh node 140
+15:58:22 | INFO: Blender create Mesh node 141
+15:58:22 | INFO: Blender create Mesh node 142
+15:58:22 | INFO: glTF import finished in 0.21s
+/Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-interior/blender/render_gallery.py:98: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  unlit = ms[0].use_nodes and node(ms[0], 'BSDF_PRINCIPLED') is None and node(ms[0], 'EMISSION') is not None
+hidden outside objects ['Mesh_139', 'Mesh_140']
+oak floor faces Mesh_1 20
+oak floor faces Mesh_22 412
+oak floor faces Mesh_68 46
+oak floor faces Mesh_81 10
+/Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-interior/blender/render_gallery.py:337: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m.users or not m.use_nodes: continue
+/Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-interior/blender/render_gallery.py:80: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  def bsdf_of(m): return node(m, 'BSDF_PRINCIPLED') if m and m.use_nodes else None
+/Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-interior/blender/render_gallery.py:141: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True; s.m = m; s.t = m.node_tree; s.t.nodes.clear()
+MATERIALS [('G_oakFloor', 'oak floor'), ('asphalt', 'kept (page texture)'), ('bike_sage', 'kept (fallback)'), ('bike_terracotta', 'pottery'), ('black', 'black steel'), ('blackGlass', 'black glass'), ('carcass', 'matt lacquer'), ('cedar', 'kept (page texture)'), ('chrome', 'chrome'), ('coat', 'kept (page texture)'), ('coat_slate', 'kept (fallback)'), ('coat_terracotta', 'pottery'), ('concrete', 'raw concrete'), ('dark', 'dark'), ('doorW', 'white lacquer'), ('enamelIn', 'ceramic'), ('fabric', 'chenille'), ('fabricDk', 'chenille'), ('facade', 'kept (page texture)'), ('felt_cocoon', 'wool rug / felt'), ('flame', 'flame'), ('flame_core', 'flame'), ('front', 'white lacquer (page grooves)'), ('frosted', 'frosted glass'), ('glass', 'glass'), ('glass_fire', 'glass'), ('grass', 'grass (below)'), ('greige', 'matt lacquer'), ('lamp', 'lamp'), ('lampshade_linen', 'lamp'), ('leather_cognac', 'leather'), ('led', 'LED'), ('linen', 'linen'), ('linen_curtain', 'linen curtain'), ('marble_black', 'black marble'), ('mirror', 'mirror'), ('oak', 'oak veneer'), ('oakFront', 'oak veneer'), ('plant_leaf', 'leaves'), ('plaster', 'lime plaster'), ('plaster_lime_brown', 'brown lime plaster'), ('plaster_taupe', 'brown lime plaster'), ('porc', 'porcelain tiles (page texture)'), ('porcExt', 'porcelain tiles (page texture)'), ('porcL', 'porcelain tiles (page texture)'), ('porcW', 'porcelain tiles (page texture)'), ('porcelain', 'ceramic'), ('pouf_blue', 'chenille'), ('pouf_ecru', 'chenille'), ('pouf_oatmeal', 'chenille'), ('pouf_ochre', 'chenille'), ('pouf_sage', 'chenille'), ('pouf_terracotta', 'chenille'), ('quartz', 'quartzite'), ('rack', 'kept (page texture)'), ('rubber', 'kept (fallback)'), ('rug_blue', 'wool rug / felt'), ('rug_ecru', 'wool rug / felt'), ('rug_entrance', 'wool rug / felt'), ('rug_jute', 'jute rug'), ('rug_ochre', 'wool rug / felt'), ('sauna', 'sauna wood'), ('shadow_gap', 'dark'), ('shell_white', 'satin shell'), ('shingle', 'kept (page texture)'), ('ski_blue', 'kept (fallback)'), ('ski_ochre', 'kept (fallback)'), ('ski_terracotta', 'pottery'), ('slate', 'kept (fallback)'), ('steel', 'brushed steel'), ('stone', 'stone (page texture)'), ('stone_bed', 'kept (fallback)'), ('terracotta', 'pottery'), ('walnut', 'walnut'), ('water', 'water'), ('white', 'white lacquer'), ('wood', 'wood'), ('woodDark', 'walnut'), ('wood_stem', 'wood')]
+bevelled objects 46
+window panes 30 portals 17
+/Users/loicbinggeli/Github/MASTER/personal/real-estate/galatry-interior/blender/render_gallery.py:562: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new('W'); sc.world = world; world.use_nodes = True; wt = world.node_tree; wt.nodes.clear()
+meadow sun at u 0.466 median 0.136
+scene ready in 1 s
+00:10.118  render           | Saved: 'rendus/projet-2026-12-24a/_meter_pr_cuisine.exr'
+METER pr_cuisine key 0.0701 EV 2.10 cast (1.23 0.96 0.70)
+01:58.319  render           | Saved: 'rendus/projet-2026-12-24a/cuisine.jpg'
+RENDERED pr_cuisine 1800x1200 160 spp EV 2.10 in 112 s
+camera pr_dressing moved 21 cm (step back / clearance)
+01:59.888  render           | Saved: 'rendus/projet-2026-12-24a/_meter_pr_dressing.exr'
+METER pr_dressing key 0.0809 EV 1.89 cast (1.34 0.94 0.57)
+03:48.888  render           | Saved: 'rendus/projet-2026-12-24a/dressing.jpg'
+RENDERED pr_dressing 1800x1200 160 spp EV 1.89 in 111 s
+camera pr_couloir_wc moved 15 cm (step back / clearance)
+03:50.114  render           | Saved: 'rendus/projet-2026-12-24a/_meter_pr_couloir_wc.exr'
+METER pr_couloir_wc key 0.0159 EV 4.24 cast (1.32 0.94 0.61)

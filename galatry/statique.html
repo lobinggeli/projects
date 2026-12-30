@@ -264,6 +264,9 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:va
 .cost-groups tbody.t td{background:var(--ink);color:var(--sheet);border:0;font-weight:700;font-size:15px;padding:11px 12px;text-transform:uppercase;letter-spacing:.04em}
 .cost-groups tbody.t td.num{text-transform:none;letter-spacing:0}
 @media (max-width:560px){.cost-groups tbody.g td:first-child{padding-left:18px}.cost-groups tr.gh th{padding:8px}.cost-groups tbody+tbody{border-top-width:14px}}
+/* 30.12.2026: links in the text follow the theme (they had the browser's own colours, hard to read in dark mode) */
+.wrap a:not(nav a){color:var(--accent);text-underline-offset:3px}
+.nw{white-space:nowrap}
 </style>
 <style>
 .stat h2{font-size:clamp(22px,3vw,28px)}
@@ -272,6 +275,7 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:va
 .stat section li>ul{margin-top:.35em}
 .stat .prog td,.stat .prog th{font-size:13.5px;line-height:1.45}
 .stat .prog td:first-child{white-space:nowrap}
+.stat .lede{min-width:0}   /* phone: the table of the summary scrolls in its frame, the page keeps its width */
 .stat code{font:12.5px/1.4 var(--f-mono);background:var(--room);padding:1px 4px;border-radius:2px}
 .stat .warn{color:#A4472B;font-weight:600}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .stat .warn{color:#E39A7E}}
@@ -301,7 +305,7 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:va
     <p class="muted">Prédimensionnement : ce que porte chaque mur que le projet ouvre ou démolit, ce qui doit le remplacer et ce que l’ingénieur civil doit vérifier.</p>
 <p>2 novembre 2026. Préparé avec le skill <code>skills/architecture/structural-statics.md</code> et le calculateur <code>scripts/statics/wall_removal.py</code>, à partir des plans de 1963–64 et du modèle du projet (<code>artifact/src/projet.html</code>, variante de base).</p>
 <p><strong>Mise à jour du 20 décembre 2026.</strong> À la demande de l'utilisateur (« garder le T, mais le réduire au max »), le retour du pilier en L le long de l'ancien mur garage–buanderie passe de 49 à 25 cm (une épaisseur de mur). Les deux bras du T restent : à l'ouest le trumeau sous l'appui du faîte (≈ 213 kN), à l'est jusqu'à l'appui de la poutre du garage. Section restante ≈ 0,215 m² : ≈ 0,37 N/mm² si le poteau rond du garage reprend la poutre (C5b : 40–80 kN à l'ouest), ≈ 0,93 N/mm² sans lui (≈ 200 kN), contre 0,73 avant. À confirmer par l'ingénieur, élancement compris. Au rez, les baies du séjour et de la salle à manger passent à 3,44 et 3,34 m de part et d'autre d'une colonne de 50 cm (cheminée) : deux linteaux d'environ 3,8 m à dimensionner (C6a, C6c du métré).</p>
-<p><strong>Mise à jour du 3 novembre 2026.</strong> Au rez-inférieur, l'option A est retenue : on garde un pilier en L à l'angle nord-ouest du garage (points 1 et 3). Le poteau rond qui existe au milieu du garage, absent des plans de 1963, est ajouté (point 9). Le contreventement est recalculé sur le modèle mis à jour. La visite est avancée au vendredi 6 novembre à 11h (section 6), et une provision pour les renforts de contreventement est ajoutée au devis (point 5).</p>
+<p><strong>Mise à jour du 3 novembre 2026.</strong> Au rez-inférieur, l'option A est retenue : on garde un pilier en L à l'angle nord-ouest du garage (points 1 et 3). Le poteau rond qui existe au milieu du garage, absent des plans de 1963, est ajouté (point 9). Le contreventement est recalculé sur le modèle mis à jour. Une provision pour les renforts de contreventement est ajoutée au devis (point 5).</p>
 <p><strong>Mise à jour du 3 novembre 2026, après-midi : sens de la charpente.</strong> Les deux coupes de 1963–64 dessinent les pièces de la toiture coupées tous les 55 cm environ, le long des deux pans. Elles iraient donc parallèlement au faîte, d'un mur nord-sud à l'autre, et non de l'égout au faîte comme supposé jusqu'ici (point 11). Si c'est confirmé vendredi, les murs nord-sud que le projet enlève portent le toit : il faut deux poutres de toiture nord-sud, C9 et C10. <strong>Infirmé le 10 novembre</strong> par le dossier de l'ingénieur (ci-dessous) : les chevrons vont de l'égout au faîte, et les pièces coupées des coupes sont les solives entre eux. C9 et C10 ne sont pas nécessaires.</p>
 <p><strong>Mise à jour du 10 novembre 2026 : le dossier de l'ingénieur de 1964 est arrivé</strong> (calcul statique 2-M-1, 33 pages, et plans 2-M-4 à 2-M-22, avril–octobre 1964 ; Drive « 03 Bâtiment / 2026-11-10 Plans d'origine 1962-65 »). Il corrige plusieurs hypothèses de ce rapport, écrit sans lui :</p>
 <div class="prog-wrap"><table class="prog wide">
@@ -357,7 +361,7 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:va
 </table></div>
 <p>Les points ci-dessous gardent leur texte du 2–3 novembre ; ce tableau les corrige. La maquette suit aussi ces plans depuis le 10.11 (façades, niveaux, toit, poteau du garage à sa place de 1964).</p>
 <p class="status"><strong>Statut.</strong> Ce document est un prédimensionnement pour préparer et contrôler le travail de l'ingénieur civil, pas une vérification. Il ne remplace pas son dimensionnement signé. Les hypothèses sont numérotées H1 à H9 ; les points qui restent à vérifier sont marqués <span class="warn">⚠</span>.</p>
-    <nav aria-label="Sections"><a href="#resume">Résumé</a><a href="#detail-des-points">Détail des points</a><a href="#documents-et-lecture-des-plans">Documents et lecture des plans</a><a href="#hypotheses-de-calcul">Hypothèses de calcul</a><a href="#mur-par-mur">Mur par mur</a><a href="#detail-des-calculs">Détail des calculs</a><a href="#contreventement-premier-tri-pas-une-verification">Contreventement</a><a href="#visite-du-vendredi-6-novembre-a-11h-quoi-regarder">Visite du vendredi 6 novembre à 11h</a><a href="#questions-pour-l-ingenieur">Questions pour l&#x27;ingénieur</a></nav>
+    <nav aria-label="Sections"><a href="#resume">Résumé</a><a href="#detail-des-points">Détail des points</a><a href="#documents-et-lecture-des-plans">Documents et lecture des plans</a><a href="#hypotheses-de-calcul">Hypothèses de calcul</a><a href="#mur-par-mur">Mur par mur</a><a href="#detail-des-calculs">Détail des calculs</a><a href="#contreventement-premier-tri-pas-une-verification">Contreventement</a><a href="#a-controler-sur-place">À contrôler sur place</a><a href="#questions-pour-l-ingenieur">Questions pour l&#x27;ingénieur</a></nav>
   </div>
 </header>
 <section id="resume">
@@ -472,7 +476,7 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:va
 <li><strong>Sens de la charpente (lecture du 3 novembre, infirmée le 10 novembre).</strong> Le dossier de l'ingénieur de 1964, reçu le 10.11, tranche : chevrons acier IPE 140 tous les 2,40 m, de l'égout au faîte, continus sur la façade nord, le refend et la façade sud, avec des solives bois 4 × 22,5 parallèles au faîte entre eux. Ce sont ces solives que les coupes dessinent coupées. Les murs nord-sud ne portent donc pas le toit, et C9 et C10 ne sont pas nécessaires. La lecture du 3 novembre suit, pour mémoire. Il n'y avait alors pas de plan de charpente ; les deux coupes transversales et les façades étaient les seules sources.<ul>
 <li>Ce qu'on voit. Le long des deux pans, les coupes du 17.9.63 et du 9.4.64 dessinent des pièces <strong>coupées</strong> tous les 55 cm environ (en « I » en 1963, en petits rectangles en 1964). Des chevrons allant de l'égout au faîte apparaîtraient en long. Les pièces vont donc <strong>parallèlement au faîte</strong>. Lues à l'échelle, elles font environ 6 × 16–18 cm, avec des planches dessus et le lambrissage dessous. Au faîte, une pièce faîtière, dessinée coupée, est posée sur le refend.</li>
 <li>Ce qui va dans le même sens. Sur les photos de l'annonce, les lames du lambrissage du séjour, des chambres et de l'avant-toit de la terrasse descendent dans le sens de la pente : elles sont clouées en travers de pièces parallèles au faîte.</li>
-<li>Ce qui reste flou. Les dessins sont schématiques ; ils ne montrent pas comment sont portés les avant-toits nord et sud, ni le pignon est vitré. <span class="warn">⚠</span> Lecture à confirmer sur place (section 6, point 3).</li>
+<li>Ce qui reste flou. Les dessins sont schématiques ; ils ne montrent pas comment sont portés les avant-toits nord et sud, ni le pignon est vitré.</li>
 <li>Ce que ça changerait. Chaque pièce porte d'un mur nord-sud au suivant : pignon ouest, murs des chambres, mur de l'escalier, mur au-dessus de l'ouverture entre séjour et salle à manger avec son trumeau (x ≈ 12,7 m), murs biais de la cuisine, pignons est. Aujourd'hui les portées font 3,3 à 4,4 m. Le projet enlève le mur séjour–salle à manger et les murs biais de la cuisine : les portées passeraient à <strong>8,3 m</strong> au sud et <strong>6,8 à 8 m</strong> au nord, ce que des pièces de 16–18 cm ne franchissent pas.</li>
 <li>Ce qu'il faudrait. Deux poutres de toiture nord-sud, de la façade au faîte. <strong>C9</strong>, à la place du mur séjour–salle à manger : GL24h 100×400 ou 120×360, réactions ≈ 33 kN ; la placer vers x ≈ 12,3 m, pour qu'elle pose au sud sur le trumeau entre les deux portes-fenêtres et au faîte sur le trumeau de 1,20 m. <strong>C10</strong>, à la place des murs biais de la cuisine : GL24h 100×320, réactions ≈ 23 kN, du mur nord (plein, derrière les armoires) à la poutre faîtière C2. Les trois fenêtres de toit coupent chacune deux pièces environ : chevêtres usuels.</li>
 </ul>
@@ -954,28 +958,20 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:va
 </ul>
 <p><span class="warn">⚠</span> Corseaux est en zone Z2 (a_gd = 1,0 m/s²). L'OFEV demande d'examiner le bâtiment au plus tard lors d'une transformation importante (SIA 269 §6.1.2) : c'est le cas ici.</p>
 </section>
-<section id="visite-du-vendredi-6-novembre-a-11h-quoi-regarder">
-  <div class="sec-head"><h2>6. Visite du vendredi 6 novembre à 11h : quoi regarder</h2></div>
-<p>On a une heure sur place (11h–12h ; l'agent n'ouvre la maison que le matin). Commencer par le garage (points 1, 2 et 8), le plus critique.</p>
+<section id="a-controler-sur-place">
+  <div class="sec-head"><h2>6. À contrôler sur place</h2></div>
+<p>Le dossier de l'ingénieur de 1964 donne la poutre du garage, les dalles et la charpente. Il reste à contrôler que la maison a été construite ainsi, en commençant par le garage.</p>
 <ol>
 <li><strong>Garage.</strong><ul>
-<li>La poutre au bord nord : largeur, retombée, béton ou non.</li>
+<li>La poutre au bord nord : section (20 × 50 cm au dossier), fissures au milieu ou aux appuis.</li>
 <li>Son appui ouest : retour de mur et mur de 25 cm. Son appui est : mur de la citerne, béton ?</li>
-<li>Des fissures au milieu de la poutre ou aux appuis ?</li>
+<li>Le poteau : sous la poutre ou à côté, diamètre, platine, état.</li>
 </ul>
 </li>
-<li><strong>Mur garage–buanderie.</strong><ul>
-<li>Matériau, 25 cm ?</li>
-<li>La dalle repose-t-elle dessus : y a-t-il un joint en tête ?</li>
-<li>Faire un scan Ferroscan de la dalle au-dessus de la buanderie, pour savoir dans quel sens elle porte.</li>
-</ul>
-</li>
-<li><strong>Toiture : dans quel sens va la charpente ?</strong> C'est le point qui décide des poutres C9 et C10 (point 11). Réglé le 10.11 par le dossier de l'ingénieur : de l'égout au faîte, pas de C9 ni de C10.<ul>
-<li>Au plafond en cèdre : des rangées de clous en travers des lames, tous les 55 cm environ, parallèles au faîte, indiquent des pièces parallèles au faîte. Des rangées dans le sens de la pente indiqueraient des chevrons de l'égout au faîte.</li>
-<li>Sous l'avant-toit du pignon ouest et sous celui de la terrasse : voit-on les têtes des pièces ?</li>
-<li>Démonter une lame du lambrissage, près d'un luminaire ou à l'égout : section et entraxe des pièces.</li>
-<li>Ce qu'il y a au faîte : panne, sablière sur le refend ? Comment est porté le pignon est vitré ?</li>
-<li>Type de couverture, vu de l'extérieur.</li>
+<li><strong>Mur garage–buanderie.</strong> Matériau, 25 cm ? La dalle repose-t-elle dessus : y a-t-il un joint en tête ?</li>
+<li><strong>Toiture.</strong><ul>
+<li>Démonter une lame du lambrissage : les chevrons en acier (IPE 140 tous les 2,40 m) et les solives en bois sont-ils là ?</li>
+<li>Ce qu'il y a au faîte, et comment est porté le pignon est vitré.</li>
 </ul>
 </li>
 <li><strong>Refend.</strong> Matériau (brique ? plots ciment ?), épaisseur, linteaux des portes, fissures en biais aux angles des portes.</li>
@@ -984,18 +980,11 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:va
 <li>Fissures au-dessus de la porte du garage ?</li>
 </ul>
 </li>
-<li><strong>Entre séjour et salle à manger.</strong> Y a-t-il une poutre au-dessus de l'ouverture ? Le mur au-dessus monte-t-il jusqu'au toit, et la charpente repose-t-elle dessus ou sur la cheminée ? Même question pour les murs biais de la cuisine.</li>
+<li><strong>Entre séjour et salle à manger.</strong> Y a-t-il une poutre au-dessus de l'ouverture ?</li>
 <li><strong>Sous-sol.</strong> Fissures dans les murs nord (enterrés) ; humidité au pied des murs.</li>
-<li><strong>Poteau du garage.</strong><ul>
-<li>Position exacte : distances aux murs nord et ouest du garage.</li>
-<li>Sous la poutre ou à côté ? Diamètre, matériau, platine, semelle.</li>
-<li>État de la poutre au droit du poteau : fissures, flèche.</li>
-</ul>
-</li>
 <li><strong>Contreventement</strong> (point 5 du résumé).<ul>
 <li>En haut, les murs est-ouest qui restent : les façades nord et sud entre les fenêtres, et le trumeau de 1,20 m. Matériau, épaisseur, liaison aux angles ?</li>
-<li>Toiture : comment les chevrons sont fixés sur les murs et au faîte (ancrages ?) ; des planches, des croix ou des panneaux rigidifient-ils déjà le toit ?</li>
-<li>Demander à l'entreprise générale quel ingénieur civil fera la vérification sismique (SIA 269/8), et la faire inclure dans son offre.</li>
+<li>Toiture : les croix en plats du pan nord sont-elles en place ? Comment les chevrons sont-ils fixés sur les murs et au faîte ?</li>
 </ul>
 </li>
 </ol>
